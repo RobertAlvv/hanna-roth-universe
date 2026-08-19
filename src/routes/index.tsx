@@ -109,7 +109,7 @@ function Home() {
           <div>
             <Label>{t(e("Die Bücher", "The books"))}</Label>
             <h2 className="mt-6 font-display text-[clamp(2.2rem,5vw,4rem)] leading-tight text-primary">
-              {t(e("Vier Bücher, eine Stimme", "Four books, one voice")}
+              {t(e("Vier Bücher, eine Stimme", "Four books, one voice"))}
             </h2>
           </div>
           <TextLink to="/books">{t(e("Alle Bücher", "All books"))}</TextLink>

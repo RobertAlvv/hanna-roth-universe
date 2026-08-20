@@ -26,7 +26,7 @@ function TermsPage() {
     {
       h: e("Medieninhaberin", "Site owner"),
       p: e(
-        `Hanna Roth — ${t0("Autorin, Dichterin, Illustratorin")}. ${contactPlaceholders.city}. [FULL LEGAL ADDRESS] · ${contactPlaceholders.general}`,
+        `Hanna Roth — Autorin, Dichterin, Illustratorin. ${contactPlaceholders.city}. [FULL LEGAL ADDRESS] · ${contactPlaceholders.general}`,
         `Hanna Roth — author, poet, illustrator. ${contactPlaceholders.city}. [FULL LEGAL ADDRESS] · ${contactPlaceholders.general}`,
       ),
     },
@@ -77,8 +77,4 @@ function TermsPage() {
       </Section>
     </>
   );
-}
-
-function t0(s: string) {
-  return s;
 }

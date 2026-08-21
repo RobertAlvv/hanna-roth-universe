@@ -76,7 +76,7 @@ export function EventCalendar({ events }: { events: EventItem[] }) {
       <div>
         <div className="flex items-center justify-between border-b border-border pb-5">
           <h3 className="font-display text-2xl text-primary sm:text-3xl">
-            {t(MONTHS[cursor.month])} {cursor.year}
+            {t(MONTHS[cursor.month] ?? MONTHS[0]!)} {cursor.year}
           </h3>
           <div className="flex gap-2">
             <button

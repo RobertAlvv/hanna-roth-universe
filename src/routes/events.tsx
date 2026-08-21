@@ -1,8 +1,13 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useT, e } from "@/i18n";
 import { upcomingEvents, pastEvents, bookingFormats, contactPlaceholders } from "@/content/site";
 import { Section, PageHeader, Label } from "@/components/site/Primitives";
+import { EventCalendar } from "@/components/site/EventCalendar";
+import { BookingForm } from "@/components/site/BookingForm";
+import { cn } from "@/lib/utils";
 import eventReading from "@/assets/event-reading.jpg";
+
 
 export const Route = createFileRoute("/events")({
   head: () => ({

@@ -251,8 +251,8 @@ function Field({
   name: string;
   value: string;
   onChange: (value: string) => void;
-  error?: string;
-  type?: string;
+  error?: string | undefined;
+  type?: string | undefined;
 }) {
   return (
     <div>

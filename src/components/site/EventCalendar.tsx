@@ -29,8 +29,8 @@ const WEEKDAYS: Entry[] = [
 ];
 
 function parseISO(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return { y, m: m - 1, d };
+  const parts = iso.split("-").map(Number);
+  return { y: parts[0] ?? 2026, m: (parts[1] ?? 1) - 1, d: parts[2] ?? 1 };
 }
 
 export function EventCalendar({ events }: { events: EventItem[] }) {

@@ -84,13 +84,39 @@ function EventsPage() {
       </Section>
 
       <Section className="py-8">
-        <Label>{t(e("Kommende Termine", "Upcoming dates"))}</Label>
-        <ul className="mt-10">
-          {upcomingEvents.map((item) => (
-            <EventRow key={item.title.en} item={item} />
-          ))}
-        </ul>
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <Label>{t(e("Kommende Termine", "Upcoming dates"))}</Label>
+          <div className="flex border border-primary/30" role="group" aria-label={t(e("Ansicht", "View"))}>
+            {(["list", "calendar"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setView(v)}
+                aria-pressed={view === v}
+                className={cn(
+                  "label-caps min-h-11 px-6 text-[0.6rem] transition-colors",
+                  view === v ? "bg-primary text-primary-foreground" : "text-primary hover:bg-primary/10",
+                )}
+              >
+                {v === "list" ? t(e("Liste", "List")) : t(e("Kalender", "Calendar"))}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {view === "list" ? (
+          <ul className="mt-10">
+            {upcomingEvents.map((item) => (
+              <EventRow key={item.title.en} item={item} />
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-12">
+            <EventCalendar events={upcomingEvents} />
+          </div>
+        )}
       </Section>
+
 
       <Section className="py-16">
         <Label>{t(e("Vergangene Termine", "Past dates"))}</Label>

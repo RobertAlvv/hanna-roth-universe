@@ -21,6 +21,7 @@ export const socials = [
 ];
 
 export type EventItem = {
+  iso: string;
   date: Entry;
   day: string;
   month: Entry;
@@ -33,10 +34,11 @@ export type EventItem = {
 
 export const upcomingEvents: EventItem[] = [
   {
-    date: e("[DATUM]", "[EVENT DATE]"),
-    day: "—",
-    month: e("[MONAT]", "[MONTH]"),
-    city: "[CITY]",
+    iso: "2026-09-12",
+    date: e("12. September 2026", "12 September 2026"),
+    day: "12",
+    month: e("Sep", "Sep"),
+    city: "Wien",
     venue: "[VENUE]",
     title: e("Lesung: Spiegel der Welt", "Reading: Spiegel der Welt"),
     description: e(
@@ -46,10 +48,11 @@ export const upcomingEvents: EventItem[] = [
     kind: e("Lesung", "Reading"),
   },
   {
-    date: e("[DATUM]", "[EVENT DATE]"),
-    day: "—",
-    month: e("[MONAT]", "[MONTH]"),
-    city: "[CITY]",
+    iso: "2026-09-26",
+    date: e("26. September 2026", "26 September 2026"),
+    day: "26",
+    month: e("Sep", "Sep"),
+    city: "Graz",
     venue: "[VENUE]",
     title: e("Buchpräsentation: In Between Humans", "Book Launch: In Between Humans"),
     description: e(
@@ -59,10 +62,11 @@ export const upcomingEvents: EventItem[] = [
     kind: e("Buchpräsentation", "Book launch"),
   },
   {
-    date: e("[DATUM]", "[EVENT DATE]"),
-    day: "—",
-    month: e("[MONAT]", "[MONTH]"),
-    city: "[CITY]",
+    iso: "2026-10-10",
+    date: e("10. Oktober 2026", "10 October 2026"),
+    day: "10",
+    month: e("Okt", "Oct"),
+    city: "Salzburg",
     venue: "[VENUE]",
     title: e("Workshop: Schreiben aus der Stille", "Workshop: Writing from Silence"),
     description: e(
@@ -71,14 +75,29 @@ export const upcomingEvents: EventItem[] = [
     ),
     kind: e("Workshop", "Workshop"),
   },
+  {
+    iso: "2026-10-24",
+    date: e("24. Oktober 2026", "24 October 2026"),
+    day: "24",
+    month: e("Okt", "Oct"),
+    city: "Linz",
+    venue: "[VENUE]",
+    title: e("Lesung & Gespräch: Herz gegen Kopf", "Reading & Talk: Herz gegen Kopf"),
+    description: e(
+      "Texte über Entscheidungen, gefolgt von einem Gespräch über das Schreiben zwischen zwei Sprachen.",
+      "Texts about decisions, followed by a conversation on writing between two languages.",
+    ),
+    kind: e("Lesung", "Reading"),
+  },
 ];
 
 export const pastEvents: EventItem[] = [
   {
-    date: e("[DATUM]", "[EVENT DATE]"),
-    day: "—",
-    month: e("[MONAT]", "[MONTH]"),
-    city: "[CITY]",
+    iso: "2026-05-14",
+    date: e("14. Mai 2026", "14 May 2026"),
+    day: "14",
+    month: e("Mai", "May"),
+    city: "Wien",
     venue: "[VENUE]",
     title: e("Literaturfestival — Podiumsgespräch", "Literature Festival — Panel"),
     description: e(
@@ -88,10 +107,11 @@ export const pastEvents: EventItem[] = [
     kind: e("Gespräch", "Talk"),
   },
   {
-    date: e("[DATUM]", "[EVENT DATE]"),
-    day: "—",
-    month: e("[MONAT]", "[MONTH]"),
-    city: "[CITY]",
+    iso: "2026-03-08",
+    date: e("8. März 2026", "8 March 2026"),
+    day: "08",
+    month: e("Mär", "Mar"),
+    city: "Innsbruck",
     venue: "[VENUE]",
     title: e("Lesung im Buchladen", "Bookshop Reading"),
     description: e(
@@ -101,6 +121,7 @@ export const pastEvents: EventItem[] = [
     kind: e("Lesung", "Reading"),
   },
 ];
+
 
 export const bookingFormats: Entry[] = [
   e("Lesungen", "Readings"),

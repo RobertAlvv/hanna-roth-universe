@@ -156,64 +156,7 @@ function EventsPage() {
               </p>
             </div>
 
-            <form
-              className="space-y-6 bg-background p-8 md:p-12"
-              onSubmit={(ev) => ev.preventDefault()}
-              aria-label={t(e("Buchungsanfrage", "Booking enquiry"))}
-            >
-              <div className="grid gap-6 sm:grid-cols-2">
-                <Field label={t(e("Name", "Name"))} name="name" />
-                <Field label={t(e("E-Mail", "Email"))} name="email" type="email" />
-                <Field label={t(e("Organisation", "Organisation"))} name="org" />
-                <Field label={t(e("Ort", "Location"))} name="city" />
-                <Field label={t(e("Wunschdatum", "Preferred date"))} name="date" />
-                <div>
-                  <label
-                    htmlFor="format"
-                    className="label-caps block text-[0.58rem] text-muted-foreground"
-                  >
-                    {t(e("Format", "Format"))}
-                  </label>
-                  <select
-                    id="format"
-                    name="format"
-                    className="mt-2 h-11 w-full border-b border-input bg-transparent text-base text-foreground focus:border-primary focus:outline-none"
-                  >
-                    {bookingFormats.map((f) => (
-                      <option key={f.en}>{t(f)}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label
-                  htmlFor="message"
-                  className="label-caps block text-[0.58rem] text-muted-foreground"
-                >
-                  {t(e("Nachricht", "Message"))}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  className="mt-2 w-full resize-none border-b border-input bg-transparent py-2 text-base text-foreground focus:border-primary focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="label-caps min-h-11 w-full bg-primary px-8 text-[0.65rem] text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                {t(e("Anfrage senden", "Send enquiry"))}
-              </button>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {t(
-                  e(
-                    "Dies ist ein visuelles Mockup — das Formular versendet keine Daten.",
-                    "This is a visual mockup — the form does not send any data.",
-                  ),
-                )}
-              </p>
-            </form>
+            <BookingForm />
           </div>
         </Section>
       </section>
@@ -221,18 +164,5 @@ function EventsPage() {
   );
 }
 
-function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
-  return (
-    <div>
-      <label htmlFor={name} className="label-caps block text-[0.58rem] text-muted-foreground">
-        {label}
-      </label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        className="mt-2 h-11 w-full border-b border-input bg-transparent text-base text-foreground focus:border-primary focus:outline-none"
-      />
-    </div>
   );
 }

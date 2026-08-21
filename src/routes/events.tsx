@@ -164,6 +164,3 @@ function EventsPage() {
     </>
   );
 }
-
-  );
-}

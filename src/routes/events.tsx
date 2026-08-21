@@ -61,6 +61,7 @@ function EventRow({ item }: { item: (typeof upcomingEvents)[number] }) {
 
 function EventsPage() {
   const t = useT();
+  const [view, setView] = useState<"list" | "calendar">("calendar");
 
   return (
     <>

@@ -5,7 +5,7 @@ import { blogPosts, upcomingEvents, wallOfLove, BLOG_URL } from "@/content/site"
 import { Section, Label, TextLink, ButtonLink } from "@/components/site/Primitives";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { Wordmark } from "@/components/site/Wordmark";
-import heroHanna from "@/assets/hero-hanna.jpg";
+import heroHanna from "@/assets/foto-principal-hanna.jpg";
 import stillDesk from "@/assets/still-desk.jpg";
 import texture from "@/assets/texture-paper.jpg";
 
@@ -69,7 +69,7 @@ function Home() {
               className="w-full object-cover"
             />
             <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">
-              [AUTHOR PHOTO] — {t(e("Wien, Österreich", "Vienna, Austria"))}
+              [Hanna Roth] — {t(e("Wien, Österreich", "Vienna, Austria"))}
             </p>
           </div>
         </div>

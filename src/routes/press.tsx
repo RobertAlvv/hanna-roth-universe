@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useT, e } from "@/i18n";
 import { pressKit, contactPlaceholders } from "@/content/site";
 import { Section, PageHeader, Label } from "@/components/site/Primitives";
-import portrait from "@/assets/portrait-hanna.jpg";
+import portrait from "@/assets/press-hanna.jpg";
 
 export const Route = createFileRoute("/press")({
   head: () => ({

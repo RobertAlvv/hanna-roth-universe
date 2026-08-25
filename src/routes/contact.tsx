@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useT, e } from "@/i18n";
 import { contactPlaceholders, socials } from "@/content/site";
 import { Section, PageHeader, Label } from "@/components/site/Primitives";
-import stillDesk from "@/assets/still-desk.jpg";
+import stillDesk from "@/assets/contact-hanna.jpg";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({

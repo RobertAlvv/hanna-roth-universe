@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useT, e } from "@/i18n";
 import { Section, PageHeader } from "@/components/site/Primitives";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
-import texture from "@/assets/texture-paper.jpg";
+import texture from "@/assets/newsletter-hanna.jpg";
 
 export const Route = createFileRoute("/newsletter")({
   head: () => ({

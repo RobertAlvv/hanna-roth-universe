@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useT, e } from "@/i18n";
 import { socials, contactPlaceholders } from "@/content/site";
 import { Section, Label, TextLink } from "@/components/site/Primitives";
-import portrait from "@/assets/portrait-hanna.jpg";
+import portrait from "@/assets/about-me-hanna.jpg";
 import stillDesk from "@/assets/still-desk.jpg";
 
 export const Route = createFileRoute("/about")({

@@ -6,7 +6,7 @@ import { Section, PageHeader, Label } from "@/components/site/Primitives";
 import { EventCalendar } from "@/components/site/EventCalendar";
 import { BookingForm } from "@/components/site/BookingForm";
 import { cn } from "@/lib/utils";
-import eventReading from "@/assets/event-reading.jpg";
+import eventReading from "@/assets/events-hanna.jpg";
 
 
 export const Route = createFileRoute("/events")({

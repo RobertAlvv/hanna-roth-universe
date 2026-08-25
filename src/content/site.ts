@@ -3,7 +3,7 @@ import eventReading from "@/assets/event-reading.jpg";
 import eventLaunch from "@/assets/event-launch.jpg";
 import stillDesk from "@/assets/still-desk.jpg";
 import portrait from "@/assets/portrait-hanna.jpg";
-import heroHanna from "@/assets/hero-hanna.jpg";
+import heroHanna from "@/assets/foto-principal-hanna.jpg";
 
 export const BLOG_URL = "https://irgendwannmalnewyork.blogspot.com/";
 
@@ -15,8 +15,9 @@ export const contactPlaceholders = {
 };
 
 export const socials = [
-  { label: "Instagram", href: "[INSTAGRAM URL]" },
-  { label: "Facebook", href: "[FACEBOOK URL]" },
+  { label: "Instagram", href: "https://www.instagram.com/hannaroth.author/" },
+  { label: "Facebook", href: "https://www.facebook.com/hanna.roth.355/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/hanna-roth-090b23347/" },
   { label: "Blog", href: BLOG_URL },
 ];
 

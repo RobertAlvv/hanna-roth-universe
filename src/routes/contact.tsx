@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useT, e } from "@/i18n";
 import { contactPlaceholders, socials } from "@/content/site";
 import { Section, PageHeader, Label } from "@/components/site/Primitives";
@@ -26,6 +26,38 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const t = useT();
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function handleSubmit(ev: FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
+    setSent(false);
+    setFailed(false);
+    setSending(true);
+
+    const form = ev.currentTarget;
+    const data = new FormData(form);
+    data.append("_subject", `Contact form: ${data.get("subject") ?? ""}`);
+    data.append("_captcha", "false");
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/hannaroth8@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || result.success === false) throw new Error("Contact form submission failed");
+
+      form.reset();
+      setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <>
@@ -45,10 +77,7 @@ function ContactPage() {
           <form
             className="space-y-8"
             aria-label={t(e("Kontaktformular", "Contact form"))}
-            onSubmit={(ev) => {
-              ev.preventDefault();
-              setSent(true);
-            }}
+            onSubmit={handleSubmit}
           >
             <div className="grid gap-8 sm:grid-cols-2">
               <div>
@@ -57,6 +86,8 @@ function ContactPage() {
                 </label>
                 <input
                   id="c-name"
+                  name="name"
+                  required
                   className="mt-2 h-11 w-full border-b border-input bg-transparent text-base focus:border-primary focus:outline-none"
                 />
               </div>
@@ -66,7 +97,9 @@ function ContactPage() {
                 </label>
                 <input
                   id="c-mail"
+                  name="email"
                   type="email"
+                  required
                   className="mt-2 h-11 w-full border-b border-input bg-transparent text-base focus:border-primary focus:outline-none"
                 />
               </div>
@@ -77,6 +110,7 @@ function ContactPage() {
               </label>
               <select
                 id="c-subject"
+                name="subject"
                 className="mt-2 h-11 w-full border-b border-input bg-transparent text-base focus:border-primary focus:outline-none"
               >
                 <option>{t(e("Leserpost", "Reader's letter"))}</option>
@@ -91,30 +125,37 @@ function ContactPage() {
               </label>
               <textarea
                 id="c-msg"
+                name="message"
                 rows={7}
+                required
                 className="mt-2 w-full resize-none border-b border-input bg-transparent py-2 text-base focus:border-primary focus:outline-none"
               />
             </div>
             <button
               type="submit"
+              disabled={sending}
               className="label-caps min-h-11 bg-primary px-10 text-[0.65rem] text-primary-foreground transition-opacity hover:opacity-90"
             >
-              {t(e("Nachricht senden", "Send message"))}
+              {sending
+                ? t(e("Wird gesendet ...", "Sending ..."))
+                : t(e("Nachricht senden", "Send message"))}
             </button>
             <p aria-live="polite" className="text-sm text-foreground/70">
-              {sent
+              {failed
                 ? t(
                     e(
-                      "Danke — in der finalen Website ginge deine Nachricht jetzt direkt an Hanna.",
-                      "Thank you — on the final website your message would now go straight to Hanna.",
+                      "Die Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.",
+                      "The message could not be sent. Please try again later.",
                     ),
                   )
-                : t(
+                : sent
+                ? t(
                     e(
-                      "Visuelles Mockup: das Formular versendet keine Daten.",
-                      "Visual mockup: the form does not send any data.",
+                      "Danke — deine Nachricht wurde gesendet.",
+                      "Thank you — your message has been sent.",
                     ),
-                  )}
+                  )
+                : null}
             </p>
           </form>
 
@@ -131,12 +172,6 @@ function ContactPage() {
                 <ul className="mt-5 space-y-2 text-sm text-foreground/80">
                   <li>
                     {t(e("Allgemein", "General"))}: {contactPlaceholders.general}
-                  </li>
-                  <li>
-                    {t(e("Buchung", "Booking"))}: {contactPlaceholders.booking}
-                  </li>
-                  <li>
-                    {t(e("Presse", "Press"))}: {contactPlaceholders.press}
                   </li>
                   <li>{contactPlaceholders.city}</li>
                 </ul>

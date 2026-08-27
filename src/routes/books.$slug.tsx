@@ -62,9 +62,21 @@ function BookDetail() {
               {book.title}
             </h1>
             <p className="mt-4 font-display text-2xl italic text-foreground/70">{t(book.subtitle)}</p>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-foreground/80">{t(book.short)}</p>
+            <p className="mt-8 max-w-xl whitespace-pre-line text-lg leading-relaxed text-foreground/80">{t(book.short)}</p>
             <a
-              href="[AMAZON BOOK LINK]"
+              href={
+                book.slug === "herz-gegen-kopf"
+                  ? "https://www.amazon.de/Herz-gegen-Kopf-Life-Story/dp/3711560113"
+                  : book.slug === "mirror-of-the-world"
+                    ? "https://www.amazon.de/Spiegel-Mirror-World-Espejo-mundo/dp/3711525342"
+                    : book.slug === "spiegel-der-welt"
+                      ? "https://www.amazon.de/Spiegel-Welt-Life-Story-story-one/dp/3711527191"
+                      : book.slug === "in-between-humans"
+                        ? "https://www.amazon.de/Zwischenmenschlich-Schnipsel-Zwanziger-Hanna-Roth/dp/3819455094"
+                      : "[AMAZON BOOK LINK]"
+              }
+              target="_blank"
+              rel="noopener noreferrer"
               className="label-caps mt-10 inline-flex min-h-11 items-center bg-primary px-8 text-[0.65rem] text-primary-foreground transition-opacity hover:opacity-90"
             >
               {t(e("Buch kaufen", "Buy book"))}
@@ -145,16 +157,40 @@ function BookDetail() {
             )}
           </p>
           <ul className="mt-8 flex flex-wrap gap-4">
-            {retailers.map((r) => (
-              <li key={r.en}>
+            {book.slug === "herz-gegen-kopf" ||
+            book.slug === "mirror-of-the-world" ||
+            book.slug === "spiegel-der-welt" ||
+            book.slug === "in-between-humans" ? (
+              <li>
                 <a
-                  href="[AMAZON BOOK LINK]"
+                  href={
+                    book.slug === "herz-gegen-kopf"
+                      ? "https://www.amazon.de/Herz-gegen-Kopf-Life-Story/dp/3711560113"
+                      : book.slug === "mirror-of-the-world"
+                        ? "https://www.amazon.de/Spiegel-Mirror-World-Espejo-mundo/dp/3711525342"
+                        : book.slug === "spiegel-der-welt"
+                          ? "https://www.amazon.de/Spiegel-Welt-Life-Story-story-one/dp/3711527191"
+                          : "https://www.amazon.de/Zwischenmenschlich-Schnipsel-Zwanziger-Hanna-Roth/dp/3819455094"
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="label-caps inline-flex min-h-11 items-center border border-primary/40 px-6 text-[0.62rem] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
-                  {t(r)}
+                  {t(e("Amazon", "Amazon"))}
                 </a>
               </li>
-            ))}
+            ) : (
+              retailers.map((r) => (
+                <li key={r.en}>
+                  <a
+                    href="[AMAZON BOOK LINK]"
+                    className="label-caps inline-flex min-h-11 items-center border border-primary/40 px-6 text-[0.62rem] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                  >
+                    {t(r)}
+                  </a>
+                </li>
+              ))
+            )}
           </ul>
         </div>
       </Section>

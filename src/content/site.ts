@@ -8,10 +8,10 @@ import heroHanna from "@/assets/foto-principal-hanna.jpg";
 export const BLOG_URL = "https://irgendwannmalnewyork.blogspot.com/";
 
 export const contactPlaceholders = {
-  general: "[EMAIL]",
+  general: "hannaroth8@gmail.com",
   press: "[PRESS EMAIL]",
   booking: "[BOOKING EMAIL]",
-  city: "[CITY], Österreich / Austria",
+  city: "",
 };
 
 export const socials = [

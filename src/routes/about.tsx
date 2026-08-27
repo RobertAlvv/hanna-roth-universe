@@ -4,6 +4,7 @@ import { socials, contactPlaceholders } from "@/content/site";
 import { Section, Label, TextLink } from "@/components/site/Primitives";
 import portrait from "@/assets/about-me-hanna.jpg";
 import stillDesk from "@/assets/still-desk.jpg";
+import { Instagram, Facebook, Linkedin, BookOpen } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -28,6 +29,21 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   const t = useT();
+
+  const getSocialIcon = (label: string) => {
+    switch (label) {
+      case "Instagram":
+        return <Instagram className="w-6 h-6" />;
+      case "Facebook":
+        return <Facebook className="w-6 h-6" />;
+      case "LinkedIn":
+        return <Linkedin className="w-6 h-6" />;
+      case "Blog":
+        return <BookOpen className="w-6 h-6" />;
+      default:
+        return null;
+    }
+  };
 
   return (
     <>
@@ -55,7 +71,7 @@ function AboutPage() {
               height={1200}
               className="w-full object-cover"
             />
-            <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">[AUTHOR PHOTO]</p>
+            <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">Hanna Roth</p>
           </div>
         </div>
       </Section>
@@ -67,7 +83,7 @@ function AboutPage() {
             {t(
               e(
                 "Hanna Roth ist Autorin, Dichterin und Illustratorin aus Österreich. Sie schreibt auf Deutsch und Englisch, zeichnet in Tusche und Aquarell und liest ihre Texte regelmäßig vor Publikum.",
-                "Hanna Roth is an author, poet and illustrator based in Austria. She writes in German and English, draws in ink and watercolour, and regularly reads her texts to an audience.",
+                "Hanna Roth (b. 1998, Linz) studied Comparative Literature and Cultural Studies in Salzburg. Writing since age eight, she explores mental health, nature, feminism, and travel through multilingual poetry, reflections, and stories. Her published works include Mirror of the world (2024), Herz gegen Kopf (2024), and In between humans (2026).",
               ),
             )}
           </p>
@@ -81,24 +97,16 @@ function AboutPage() {
             <p>
               {t(
                 e(
-                  "Aufgewachsen zwischen Stadt und Land, begann ich früh, Sätze zu sammeln — auf Zetteln, Rändern, Rückseiten von Fahrkarten. Ich habe lange nicht gewusst, dass daraus Bücher werden könnten.",
-                  "Growing up between the city and the countryside, I began collecting sentences early on — on scraps, margins, the backs of tickets. For a long time I did not know that books could grow out of them.",
+                  "Hanna Roth wurde 1998 in Linz (Österreich) geboren. Sie studierte Vergleichende Literaturwissenschaft und Kulturstudien in Salzburg und liebt mediterrane Länder. Hanna schrieb ihr erstes Gedicht im Alter von 8 Jahren in ihr Tagebuch. Seitdem verarbeitet sie ihre Gefühle und inneren Konflikte durch das Schreiben und teilt ihre Werke seit mehreren Jahren mit ihren Lesern.",
+                  "Hanna Roth was born in Linz (Austria) in 1998. She studied Comparative Literature and Cultural Studies in Salzburg and loves Mediterranean countries. Hanna wrote her first poem in her diary at the age of 8. Since then, she has been processing her emotions and inner conflicts through writing and has been sharing her work with her readers for several years.",
                 ),
               )}
             </p>
             <p>
               {t(
                 e(
-                  "Die ersten Gedichte entstanden nachts, die ersten Zeichnungen als Ausweg, wenn Worte zu laut wurden. Heute gehören beide zusammen: Ich schreibe eine Zeile und zeichne, was sie verschweigt.",
-                  "The first poems came at night, the first drawings as a way out when words grew too loud. Today the two belong together: I write a line and draw what it leaves unsaid.",
-                ),
-              )}
-            </p>
-            <p>
-              {t(
-                e(
-                  "Seit einigen Jahren lese ich in Buchhandlungen, Bibliotheken und kleinen Sälen. Das Schönste daran ist nicht das Lesen, sondern das, was danach passiert: die Gespräche mit Menschen, die etwas wiedererkannt haben.",
-                  "For some years now I have been reading in bookshops, libraries and small halls. The best part is not the reading but what happens afterwards: the conversations with people who recognised something.",
+                  "Ihre Werke behandeln ein breites Spektrum von Themen, darunter psychische Gesundheit, Migration, Kunst, Coming-of-Age-Themen, Feminismus, Universitätsstudien, Familie und Selbstfürsorge. Ihre Werke bieten auch die ideale Leinwand, um Hannas persönliche Verbindung zur Natur, zum Kochen und zu ihren Reisen auszudrücken. Bisher wurden 'Mirror of the world' (2024) und 'Herz gegen Kopf' (2024) von Story One Publishing veröffentlicht. 2026 wurde ihr neuestes Werk 'In between humans' von Tolino Media veröffentlicht. Hanna schreibt Gedichte, Reflexionen, Reportagen und Geschichten in verschiedenen Sprachen. Ihre Bücher sind vielfältig in Buchhandlungen erhältlich.",
+                  "Her works cover a wide range of topics, including mental health, immigration, art, coming of age topics, feminism, university studies, family, and self-care. Her works also provide the ideal canvas for expressing Hanna's personal connection to nature, cooking, and her travels. To date, 'Mirror of the world' (2024) and 'Herz gegen Kopf' (2024) have been published by Story One Publishing. In 2026, her latest work, 'In between humans,' was published by Tolino Media. Hanna writes poetry, reflections, reportages, and stories in various languages. Her books are widely available in stores.",
                 ),
               )}
             </p>
@@ -145,16 +153,17 @@ function AboutPage() {
             <h2 className="label-caps text-[0.62rem] text-primary">
               {t(e("Social Media", "Social media"))}
             </h2>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 flex flex-col gap-4">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline text-sm text-foreground/80 hover:text-primary"
+                    className="text-foreground/80 hover:text-primary transition-colors"
+                    title={s.label}
                   >
-                    {s.label} — {s.href}
+                    {getSocialIcon(s.label)}
                   </a>
                 </li>
               ))}

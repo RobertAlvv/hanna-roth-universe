@@ -1,8 +1,8 @@
 import { e, type Entry } from "@/i18n";
-import coverMirror from "@/assets/cover-mirror.jpg";
-import coverSpiegel from "@/assets/cover-spiegel.jpg";
-import coverHerz from "@/assets/cover-herz.jpg";
-import coverBetween from "@/assets/cover-between.jpg";
+import coverMirror from "@/assets/mirror of the world.jpg";
+import coverSpiegel from "@/assets/Spiegel-der-Welt.jpg";
+import coverHerz from "@/assets/Herz-gegen-Kopf.jpg";
+import coverBetween from "@/assets/In-Between-Humans.jpg";
 
 export type Book = {
   slug: string;
@@ -35,11 +35,11 @@ export const books: Book[] = [
     ),
     description: e(
       "Mirror of the World versammelt Gedichte über Nähe, Entfernung und die stillen Momente, in denen sich die Welt in uns spiegelt. Die Texte sind knapp, klar und tragen dennoch ein weites Echo.",
-      "Mirror of the World gathers poems about closeness, distance, and the quiet moments in which the world reflects itself in us. The texts are spare and clear, and still carry a wide echo.",
+      "",
     ),
     about: e(
       "Entstanden über mehrere Jahre und geschrieben zwischen Wien und dem Land, ist dieser Band Hanna Roths erste englischsprachige Sammlung. Sie ist in vier Bewegungen aufgebaut: Wasser, Fenster, Haut, Licht.",
-      "Written over several years between Vienna and the countryside, this is Hanna Roth's first English-language collection. It is built in four movements: water, window, skin, light.",
+      "12 stories about unique, different personalities, all connected by the author and her biography. The texts are based on interviews and are each accompanied by a portrait. This book is trilingual: German/English/Spanish.",
     ),
     excerpt: e(
       "Ich halte das Wasser still,\nnur einen Atemzug lang —\nlange genug,\num zu sehen, wer da bleibt.",
@@ -80,11 +80,11 @@ export const books: Book[] = [
     ),
     description: e(
       "Spiegel der Welt ist kein Übersetzungsband, sondern ein eigenes Buch: dieselben Bilder, in einer anderen Sprache neu gedacht, mit dem Klang, in dem Hanna Roth zuerst schreibt.",
-      "Spiegel der Welt is not a translation but a book of its own: the same images, rethought in another language, in the sound Hanna Roth writes in first.",
+      "",
     ),
     about: e(
       "Der Band verhandelt Herkunft, Sprache und die kleinen Verschiebungen, die entstehen, wenn ein Gefühl die Sprache wechselt.",
-      "The collection deals with origin, language, and the small shifts that occur when a feeling changes language.",
+      "Now available entirely in German! Twelve stories about twelve people with very different characteristics, backgrounds, and interests, yet who are strikingly similar in fascinating ways. Thirteen color photographs and a connection to the author's biography make this book a complete work of art.",
     ),
     excerpt: e(
       "Zwischen zwei Sprachen\nliegt ein Zimmer,\nin dem ich\nniemandem erklären muss,\nwarum ich leise bin.",
@@ -118,11 +118,11 @@ export const books: Book[] = [
     ),
     description: e(
       "Ein Buch in kurzen Kapiteln — Szenen, Briefe, Notizen. Jede Seite ein kleiner Streit zwischen dem, was wir fühlen, und dem, was wir für vernünftig halten.",
-      "A book in short chapters — scenes, letters, notes. Each page a small argument between what we feel and what we consider reasonable.",
+      "",
     ),
     about: e(
       "Die Texte entstanden aus Tagebüchern und Briefen und wurden über zwei Jahre zu einem Band verdichtet.",
-      "The texts grew out of diaries and letters, condensed into one volume over two years.",
+      "And now I am weak, weaker than I ever was as a child, weaker than I was at 17, when my hair was still longer, weaker than I was before the pandemic—yet, finally, I can see that the pills are working. I continue to swallow one with trembling hands at every breakfast, and another every evening so I can sleep, to tame the demons for a while. A New Adult book addressing mental health in lyrical form. Texts about growing up, identity, travel, love, family, and friendship. This book is for all poetry slam lovers and those who want to become one. It voices what many of us think but are afraid to say aloud.",
     ),
     excerpt: e(
       "Mein Kopf schreibt Listen.\nMein Herz schreibt Briefe.\nBeide vergessen,\ndass ich sie lesen muss.",
@@ -156,11 +156,11 @@ export const books: Book[] = [
     ),
     description: e(
       "Ein illustrierter Band, in dem Zeichnung und Text gleichberechtigt sind. Über Freundschaft, Fremdheit und die Zärtlichkeit, die entsteht, wenn niemand etwas beweisen muss.",
-      "An illustrated volume in which drawing and text carry equal weight. About friendship, strangeness, and the tenderness that appears when no one has to prove anything.",
+      "",
     ),
     about: e(
       "Alle Illustrationen stammen von Hanna Roth selbst und wurden in Tusche und Aquarell gearbeitet.",
-      "All illustrations are by Hanna Roth herself, worked in ink and watercolour.",
+      "Human relationships are complex, multifaceted, and difficult to put into words. Yet *Zwischenmenschlich* does just that. This collection of short stories explores the various nuances, emotions, hopes, and opportunities that bring people together or drive them apart. Hanna Roth describes the people closest to her and relates them to her emotional life. In doing so, she perfectly captures the fact that so often it's not just love, or just grief, just joy, or just disappointment—but also a whole lot in between. With great sensitivity, the author explores what these emotions (can) mean for our relationships with one another.",
     ),
     excerpt: e(
       "Wir standen so nah,\ndass die Luft zwischen uns\neinen Namen bekam.",

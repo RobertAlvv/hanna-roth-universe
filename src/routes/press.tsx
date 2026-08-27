@@ -68,9 +68,6 @@ function PressPage() {
               className="w-full object-cover"
               loading="lazy"
             />
-            <p className="label-caps mt-4 text-[0.58rem] text-muted-foreground">
-              [PRESS PHOTO] · © [PHOTOGRAPHER]
-            </p>
           </div>
         </div>
       </Section>
@@ -78,24 +75,14 @@ function PressPage() {
       <Section className="pb-20">
         <div className="grid gap-12 border-t border-primary/20 pt-14 lg:grid-cols-[0.35fr_1fr]">
           <Label>{t(e("Kurzbiografie", "Short bio"))}</Label>
-          <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-foreground/80">
-            <p>
-              {t(
-                e(
-                  "Hanna Roth (geb. [YEAR]) ist Autorin, Dichterin und Illustratorin. Sie veröffentlicht auf Deutsch und Englisch und verbindet in ihren Büchern Lyrik, Prosa und eigene Zeichnungen.",
-                  "Hanna Roth (b. [YEAR]) is an author, poet and illustrator. She publishes in German and English and combines poetry, prose and her own drawings in her books.",
-                ),
-              )}
-            </p>
-            <p>
-              {t(
-                e(
-                  "Bisher erschienen: Mirror of the World, Spiegel der Welt, Herz gegen Kopf und In Between Humans. Sie lebt und arbeitet in [CITY], Österreich.",
-                  "Published to date: Mirror of the World, Spiegel der Welt, Herz gegen Kopf and In Between Humans. She lives and works in [CITY], Austria.",
-                ),
-              )}
-            </p>
-          </div>
+          <p className="max-w-3xl font-display text-2xl leading-relaxed text-primary sm:text-3xl">
+            {t(
+              e(
+                "Hanna Roth ist Autorin, Dichterin und Illustratorin aus Österreich. Sie schreibt auf Deutsch und Englisch, zeichnet in Tusche und Aquarell und liest ihre Texte regelmäßig vor Publikum.",
+                "Hanna Roth (b. 1998, Linz) studied Comparative Literature and Cultural Studies in Salzburg. Writing since age eight, she explores mental health, nature, feminism, and travel through multilingual poetry, reflections, and stories. Her published works include Mirror of the world (2024), Herz gegen Kopf (2024), and In between humans (2026).",
+              ),
+            )}
+          </p>
         </div>
       </Section>
 

@@ -127,22 +127,6 @@ function BookDetail() {
         </div>
       </Section>
 
-      <Section className="pb-20">
-        <div className="grid gap-12 border-t border-primary/20 pt-14 lg:grid-cols-[0.35fr_1fr]">
-          <Label>{t(e("Stimmen", "Reviews"))}</Label>
-          <ul className="max-w-3xl space-y-10">
-            {book.reviews.map((r) => (
-              <li key={r.source + r.quote.en}>
-                <blockquote className="font-display text-2xl leading-snug text-primary sm:text-3xl">
-                  „{t(r.quote)}“
-                </blockquote>
-                <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">{r.source}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
       <Section className="pb-24">
         <div className="bg-muted px-8 py-14 md:px-14">
           <h2 className="font-display text-3xl text-primary sm:text-4xl">

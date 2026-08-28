@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useT, e } from "@/i18n";
-import { upcomingEvents, pastEvents, bookingFormats, contactPlaceholders } from "@/content/site";
+import { upcomingEvents, bookingFormats, contactPlaceholders } from "@/content/site";
 import { Section, PageHeader, Label } from "@/components/site/Primitives";
 import { EventCalendar } from "@/components/site/EventCalendar";
 import { BookingForm } from "@/components/site/BookingForm";
@@ -46,14 +46,6 @@ function EventRow({ item }: { item: (typeof upcomingEvents)[number] }) {
         <p className="mt-3 max-w-xl text-base leading-relaxed text-foreground/80">
           {t(item.description)}
         </p>
-      </div>
-      <div className="md:self-center">
-        <a
-          href="[TICKET LINK]"
-          className="label-caps inline-flex min-h-11 items-center border border-primary/40 px-6 text-[0.6rem] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-        >
-          {t(e("Tickets & Infos", "Tickets & info"))}
-        </a>
       </div>
     </li>
   );
@@ -116,16 +108,6 @@ function EventsPage() {
             <EventCalendar events={upcomingEvents} />
           </div>
         )}
-      </Section>
-
-
-      <Section className="py-16">
-        <Label>{t(e("Vergangene Termine", "Past dates"))}</Label>
-        <ul className="mt-10 opacity-70">
-          {pastEvents.map((item) => (
-            <EventRow key={item.title.en} item={item} />
-          ))}
-        </ul>
       </Section>
 
       <section className="bg-secondary/40 py-20 md:py-28">

@@ -46,7 +46,8 @@ function PressPage() {
               {pressKit.map((item) => (
                 <li key={item.title.en} className="border-t border-border">
                   <a
-                    href="[PRESS DOWNLOAD]"
+                    href={item.href ?? "[PRESS DOWNLOAD]"}
+                    download={item.download}
                     className="group flex min-h-16 items-center justify-between gap-6 py-5"
                   >
                     <span className="font-display text-xl text-primary sm:text-2xl">

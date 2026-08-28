@@ -4,12 +4,13 @@ import eventLaunch from "@/assets/event-launch.jpg";
 import stillDesk from "@/assets/still-desk.jpg";
 import portrait from "@/assets/portrait-hanna.jpg";
 import heroHanna from "@/assets/foto-principal-hanna.jpg";
+import biographyPdf from "@/press_content/Hanna_Roth_About_Me_Combined.pdf";
 
 export const BLOG_URL = "https://irgendwannmalnewyork.blogspot.com/";
 
 export const contactPlaceholders = {
   general: "hannaroth8@gmail.com",
-  press: "[PRESS EMAIL]",
+  press: "hannaroth8@gmail.com",
   booking: "[BOOKING EMAIL]",
   city: "",
 };
@@ -242,13 +243,35 @@ export const blogPosts = [
 export const pressKit = [
   {
     title: e("Autorinnenbiografie (kurz & lang)", "Author biography (short & long)"),
-    format: "PDF · [SIZE]",
+    format: "PDF · 318.21 KB",
+    href: biographyPdf,
+    download: "Hanna_Roth_About_Me_Combined.pdf",
   },
-  { title: e("Autorinnenfotos, druckfähig", "Author photographs, print-ready"), format: "ZIP · [SIZE]" },
+  {
+    title: e("Autorinnenfotos, druckfähig", "Author photographs, print-ready"),
+    format: "ZIP · 0.02 KB",
+    href: "/Author%20Photograph.zip",
+    download: "Author Photograph.zip",
+  },
   { title: e("Buchcover in hoher Auflösung", "Book covers in high resolution"), format: "ZIP · [SIZE]" },
-  { title: e("Logo & Wortmarke", "Logo & wordmark"), format: "ZIP · [SIZE]" },
-  { title: e("Pressemitteilungen", "Press releases"), format: "PDF · [SIZE]" },
-  { title: e("Vollständiges Presskit", "Complete press kit"), format: "ZIP · [SIZE]" },
+  {
+    title: e("Logo & Wortmarke", "Logo & wordmark"),
+    format: "ZIP · 0.02 KB",
+    href: "/logo-wordmark.zip",
+    download: "logo-wordmark.zip",
+  },
+  {
+    title: e("Pressemitteilungen", "Press releases"),
+    format: "ZIP · 26.39 MB",
+    href: "/press-releases.zip",
+    download: "press-releases.zip",
+  },
+  {
+    title: e("Vollständiges Presskit", "Complete press kit"),
+    format: "ZIP · 41.64 MB",
+    href: "/complete-press-kit.zip",
+    download: "complete-press-kit.zip",
+  },
 ];
 
 export const retailers: Entry[] = [

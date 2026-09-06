@@ -160,12 +160,14 @@ function ContactPage() {
           </form>
 
           <aside>
-            <img
-              src={stillDesk}
-              alt={t(e("Schreibtisch mit Notizbuch", "Desk with notebook"))}
-              loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
-            />
+            <div className="aspect-[4/5] overflow-hidden">
+              <img
+                src={stillDesk}
+                alt={t(e("Schreibtisch mit Notizbuch", "Desk with notebook"))}
+                loading="lazy"
+                className="h-full w-full origin-top scale-[1.1] object-cover object-top"
+              />
+            </div>
             <div className="mt-10 space-y-8">
               <div>
                 <Label>{t(e("Direkt", "Direct"))}</Label>

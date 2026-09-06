@@ -40,7 +40,7 @@ function Home() {
       <section className="relative -mt-[5.5rem] pt-[5.5rem]">
         <div className="mx-auto grid max-w-[92rem] items-end gap-10 px-6 pt-14 pb-16 md:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:pt-24 lg:pb-28">
           <div className="rise-in">
-            <Label>{t(e("Autorin · Dichterin · Illustratorin", "Author · Poet · Illustrator"))}</Label>
+            <Label>{t(e("Autorin · Dichterin · Illustratorin", "author, poet, artist"))}</Label>
             <h1 className="mt-8 font-display text-[clamp(3rem,9vw,7rem)] leading-[0.9] text-primary">
               <span className="uppercase tracking-[0.06em]">Hanna</span>
               <br />
@@ -61,15 +61,17 @@ function Home() {
           </div>
 
           <div className="relative">
+            <div className="aspect-[3/2] overflow-hidden">
             <img
               src={heroHanna}
               alt={t(e("Hanna Roth am Fenster mit Notizbuch", "Hanna Roth by the window with a notebook"))}
               width={1600}
               height={1104}
-              className="w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
+            </div>
             <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">
-              [Hanna Roth] — {t(e("Wien, Österreich", "Vienna, Austria"))}
+              [Hanna Roth] — {t(e("Salzburg, Österreich", "Salzburg, Austria"))}
             </p>
           </div>
         </div>
@@ -92,7 +94,7 @@ function Home() {
               {t(
                 e(
                   "Ich schreibe Gedichte und kurze Prosa, ich zeichne, und ich lese vor Menschen, die zuhören wollen. Meine Bücher handeln von Nähe, von Sprache und von den kleinen Bewegungen zwischen zwei Menschen.",
-                  "I write poems and short prose, I draw, and I read to people who want to listen. My books are about closeness, about language, and about the small movements between two people.",
+                  "My books are about feelings, about humanity, about girlhood, family, and love - in short, about what life and love are made of",
                 ),
               )}
             </p>
@@ -109,7 +111,7 @@ function Home() {
           <div>
             <Label>{t(e("Die Bücher", "The books"))}</Label>
             <h2 className="mt-6 font-display text-[clamp(2.2rem,5vw,4rem)] leading-tight text-primary">
-              {t(e("Vier Bücher, eine Stimme", "Four books, one voice"))}
+              {t(e("Vier Bücher, eine Stimme", "Four books, one mind"))}
             </h2>
           </div>
           <TextLink to="/books">{t(e("Alle Bücher", "All books"))}</TextLink>
@@ -197,7 +199,7 @@ function Home() {
               <h3 className="mt-3 font-display text-2xl text-primary">{t(post.title)}</h3>
               <p className="mt-3 text-sm leading-relaxed text-foreground/75">{t(post.excerpt)}</p>
               <a
-                href={BLOG_URL}
+                href={post.href ?? BLOG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="link-underline label-caps mt-5 inline-block text-[0.62rem] text-primary"

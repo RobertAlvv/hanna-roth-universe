@@ -71,7 +71,7 @@ function BlogPage() {
                   {t(post.excerpt)}
                 </p>
                 <a
-                  href={BLOG_URL}
+                  href={post.href ?? BLOG_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-underline label-caps mt-7 inline-block text-[0.65rem] text-primary"

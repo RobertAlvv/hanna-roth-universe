@@ -7,7 +7,7 @@ import heroHanna from "@/assets/foto-principal-hanna.jpg";
 import biographyPdf from "@/press_content/Hanna_Roth_About_Me_Combined.pdf";
 import coverBooksZip from "@/press_content/COVER-BOOKS.zip?url";
 
-export const BLOG_URL = "https://irgendwannmalnewyork.blogspot.com/";
+export const BLOG_URL = "https://irgendwannmalnewyork.blogspot.com/2026/07/28-and-counting.html";
 
 export const contactPlaceholders = {
   general: "hannaroth8@gmail.com",
@@ -206,29 +206,31 @@ export const wallOfLove: Quote[] = [
 export const blogPosts = [
   {
     image: stillDesk,
-    date: "[DATE]",
-    title: e("Über das Schreiben am Morgen", "On writing in the morning"),
+    date: "Juli 21, 2026",
+    title: e("Über das Schreiben am Morgen", "28 and counting"),
     excerpt: e(
       "Warum die ersten dreißig Minuten des Tages die ehrlichsten sind — und was passiert, wenn man sie nicht verteidigt.",
-      "Why the first thirty minutes of the day are the most honest — and what happens when you don't defend them.",
+      "Hello, it's me, I was wondering if after all these years you'd like to meet. *",
     ),
   },
   {
     image: eventReading,
-    date: "[DATE]",
-    title: e("Notizen von einer Lesereise", "Notes from a reading tour"),
+    date: "März 17, 2024",
+    title: e("Notizen von einer Lesereise", "Anna-Maria - Sensitivity and idealism"),
+    href: "https://irgendwannmalnewyork.blogspot.com/2024/03/anna-maria-sensitivity-and-idealism.html",
     excerpt: e(
       "Kleine Städte, kalte Bahnhöfe, und Menschen, die nach der Lesung noch bleiben.",
-      "Small towns, cold stations, and people who stay behind after the reading.",
+      "I first get to know Anna-Maria, the protagonist of this text, verbally through my brother Stefan before I see her for the first time.",
     ),
   },
   {
     image: eventLaunch,
     date: "[DATE]",
-    title: e("Was ein Buch mit einem macht", "What a book does to you"),
+    title: e("Was ein Buch mit einem macht", "Günther - Piano Man"),
+    href: "https://irgendwannmalnewyork.blogspot.com/2024/03/gunther-piano-man.html",
     excerpt: e(
       "Über den Moment, in dem ein Text nicht mehr mir gehört, sondern den Leserinnen und Lesern.",
-      "On the moment a text stops being mine and belongs to its readers.",
+      "Die hier vorgestellte Person stellt wohl die speziellste in dieser Serie für mich dar, da wir uns vor dem Interview nur ein einziges Mal persönlich gesehen hatten",
     ),
   },
 ];

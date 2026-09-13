@@ -1,8 +1,8 @@
 import { e, type Entry } from "@/i18n";
 import coverMirror from "@/assets/mirror of the world.jpg";
 import coverSpiegel from "@/assets/Spiegel-der-Welt.jpg";
-import coverHerz from "@/assets/Herz-gegen-Kopf.jpg";
-import coverBetween from "@/assets/In-Between-Humans.jpg";
+import coverHerz from "@/assets/new-heart-vs-mind.png";
+import coverBetween from "@/assets/new-between-humans.png";
 
 export type Book = {
   slug: string;
@@ -43,7 +43,7 @@ export const books: Book[] = [
     ),
     excerpt: e(
       "Ich halte das Wasser still,\nnur einen Atemzug lang —\nlange genug,\num zu sehen, wer da bleibt.",
-      "It always matters if we treat ourselves, others, or nature carefully and kindly.\nSpeaking various languages make me feel that I can get to know and meet people on a different level.\nDance always and look at people the way kids do: unfiltered.",
+      "Dance always and look at people the way kids do: unfiltered.",
     ),
     note: e(
       "Ich habe dieses Buch geschrieben, weil ich lernen wollte, langsamer hinzusehen. Vielleicht liest du es genauso.",
@@ -88,7 +88,7 @@ export const books: Book[] = [
     ),
     excerpt: e(
       "Zwischen zwei Sprachen\nliegt ein Zimmer,\nin dem ich\nniemandem erklären muss,\nwarum ich leise bin.",
-      "To me, sport equals life. There are just so many emotions and you can put everything you have into it.\nArt is the color of your soul that steps into the spotlight and becomes tangible.\nHumans come from nature. That is where they should be and where they want to be.",
+      "That is where they should be and where they want to be.",
     ),
     note: e(
       "Deutsch ist die Sprache, in der ich denke. Dieses Buch ist die Rückkehr dorthin.",
@@ -126,7 +126,7 @@ export const books: Book[] = [
     ),
     excerpt: e(
       "Mein Kopf schreibt Listen.\nMein Herz schreibt Briefe.\nBeide vergessen,\ndass ich sie lesen muss.",
-      "It always matters if we treat ourselves, others, or nature carefully and kindly.\nSpeaking various languages make me feel that I can get to know and meet people on a different level.\nDance always and look at people the way kids do: unfiltered.",
+      "Dance always and look at people the way kids do: unfiltered.",
     ),
     note: e(
       "Ich habe lange geglaubt, ich müsste mich entscheiden. Dieses Buch war meine Antwort: nein.",
@@ -164,11 +164,11 @@ export const books: Book[] = [
     ),
     excerpt: e(
       "Wir standen so nah,\ndass die Luft zwischen uns\neinen Namen bekam.",
-      "Why does anybody need poetry? Why should we be reading poems in the 21st century, let alone write them?\nThere are no tears anymore; it is only words pouring out of me.\nIt hurts to love you. It always fucking hurts because you touch corners inside of me in which nobody has been before.",
+      "It always fucking hurts because you touch corners inside of me in which nobody has been before.",
     ),
     note: e(
       "Manches lässt sich nicht schreiben. Dafür zeichne ich.",
-      "Some things cannot be written. That is what I draw for.",
+      "There are no tears anymore; it is only words pouring out of me.",
     ),
     reviews: [
       {

@@ -58,7 +58,7 @@ function AboutPage() {
               {t(
                 e(
                   "Ich bin Hanna. Ich schreibe, weil mir das Zuhören leichter fällt als das Erklären.",
-                  "I am Hanna. I write because listening comes to me more easily than explaining.",
+                  "I write because it is like breathing, really. I put my soul on paper and I've got a lighter heart afterwards.",
                 ),
               )}
             </p>
@@ -131,7 +131,7 @@ function AboutPage() {
               {t(
                 e(
                   "„Ich glaube an das Kleine: an einen Satz, der jemanden am Abend begleitet.“",
-                  "\u201cI believe in the small things: in one sentence that keeps someone company in the evening.\u201d",
+                  "I’ve actually been writing ever since I was in elementary school—as soon as I could read and write. Before that, I used to tell my mom stories I’d made up myself. I also enjoy reading aloud and was sometimes allowed to do so for an entire German literature class—which could get pretty tiring at times. Writing was like second nature to me. Inspiration comes from all sorts of places—it could be people, emotions, beautiful landscapes, music, food, bustling cities, and so on.",
                 ),
               )}
             </blockquote>
@@ -139,7 +139,7 @@ function AboutPage() {
               {t(
                 e(
                   "Mein Schreiben sucht keine großen Gesten. Es sucht Genauigkeit, Zärtlichkeit und den Mut, etwas offen zu lassen.",
-                  "My writing is not looking for grand gestures. It is looking for precision, tenderness, and the courage to leave something open.",
+                  "",
                 ),
               )}
             </p>

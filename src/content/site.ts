@@ -2,7 +2,7 @@ import { e, type Entry } from "@/i18n";
 import eventReading from "@/assets/hanna1.jpg";
 import eventLaunch from "@/assets/hanna3.jpg";
 import stillDesk from "@/assets/hanna2.jpg";
-import portrait from "@/assets/portrait-hanna.jpg";
+import portrait from "@/assets/about-me-hanna.jpg";
 import heroHanna from "@/assets/foto-principal-hanna.jpg";
 import biographyPdf from "@/press_content/Hanna_Roth_About_Me_Combined.pdf";
 import coverBooksZip from "@/press_content/COVER-BOOKS.zip?url";

@@ -161,12 +161,12 @@ function Home() {
             {t(
               e(
                 "„Ich halte das Wasser still, nur einen Atemzug lang — lange genug, um zu sehen, wer da bleibt.“",
-                "\u201cI hold the water still, only for a breath — long enough to see who stays.\u201d",
+                "It always matters if we treat ourselves, others, or nature carefully and kindly.",
               ),
             )}
           </blockquote>
           <p className="label-caps mt-8 text-[0.62rem] text-primary/70">
-            {t(e("aus", "from"))} Mirror of the World
+            {t(e("aus Herz gegen Kopf", "From Herz gegen Kopf"))}
           </p>
         </div>
       </section>

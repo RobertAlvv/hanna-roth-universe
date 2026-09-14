@@ -8,6 +8,9 @@ import { Wordmark } from "@/components/site/Wordmark";
 import heroHanna from "@/assets/foto-principal-hanna.jpg";
 import stillDesk from "@/assets/still-desk.jpg";
 import texture from "@/assets/texture-paper.jpg";
+import feedMirror from "@/assets/feed-mirror-transparent.png";
+import feedSpiegel from "@/assets/feed-spiegel-transparent.png";
+import feedHerz from "@/assets/feed-herz-transparent.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,7 +35,10 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const t = useT();
-  const featured = books.slice(0, 3);
+  const featured = books.slice(0, 3).map((book, index) => ({
+    ...book,
+    cover: [feedMirror, feedSpiegel, feedHerz][index],
+  }));
 
   return (
     <>

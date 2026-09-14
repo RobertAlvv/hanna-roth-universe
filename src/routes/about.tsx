@@ -3,7 +3,7 @@ import { useT, e } from "@/i18n";
 import { socials, contactPlaceholders } from "@/content/site";
 import { Section, Label, TextLink } from "@/components/site/Primitives";
 import portrait from "@/assets/about-me-hanna.jpg";
-import stillDesk from "@/assets/still-desk.jpg";
+import stillDesk from "@/assets/PosterHR.jpg";
 import { Instagram, Facebook, Linkedin, BookOpen } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -119,7 +119,7 @@ function AboutPage() {
           src={stillDesk}
           alt={t(e("Notizbuch, Tee und getrocknete Blumen", "Notebook, tea and dried flowers"))}
           loading="lazy"
-          className="h-[45vh] w-full object-cover md:h-[65vh]"
+          className="aspect-video w-full object-contain"
         />
       </section>
 
@@ -127,7 +127,7 @@ function AboutPage() {
         <div className="grid gap-12 border-t border-primary/20 pt-14 lg:grid-cols-[0.35fr_1fr]">
           <Label>{t(e("Künstlerische Perspektive", "Artistic perspective"))}</Label>
           <div className="max-w-3xl">
-            <blockquote className="font-display text-[clamp(1.8rem,4vw,3rem)] leading-[1.25] text-primary">
+            <blockquote className="font-display text-[clamp(1.5rem,3vw,2.35rem)] leading-[1.3] text-primary">
               {t(
                 e(
                   "„Ich glaube an das Kleine: an einen Satz, der jemanden am Abend begleitet.“",

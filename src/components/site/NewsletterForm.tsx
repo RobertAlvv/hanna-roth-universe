@@ -24,7 +24,7 @@ export function NewsletterForm({
       <p className={cn("text-sm leading-relaxed text-primary", className)} role="status">
         {t(
           e(
-            "Danke. Sobald der Newsletter verbunden ist, erhältst du eine Bestätigung.",
+            "Danke. Sobald der Rundbrief eingerichtet ist, erhältst du eine Bestätigung.",
             "Thank you. Once the newsletter is connected you will receive a confirmation.",
           ),
         )}
@@ -36,7 +36,10 @@ export function NewsletterForm({
     <form onSubmit={onSubmit} className={cn("w-full", className)} noValidate>
       <div className={cn("flex flex-col gap-3", compact ? "" : "sm:flex-row sm:items-end")}>
         <div className="min-w-0 flex-1">
-          <label htmlFor={compact ? "nl-email-compact" : "nl-email"} className="label-caps text-[0.62rem] text-muted-foreground">
+          <label
+            htmlFor={compact ? "nl-email-compact" : "nl-email"}
+            className="label-caps text-[0.62rem] text-muted-foreground"
+          >
             {t(e("Deine E-Mail-Adresse", "Your email address"))}
           </label>
           <input
@@ -51,7 +54,7 @@ export function NewsletterForm({
             }}
             aria-invalid={state === "error"}
             aria-describedby={state === "error" ? "nl-error" : undefined}
-            placeholder="name@example.com"
+            placeholder="name@beispiel.de"
             className="mt-2 w-full border-b border-primary/30 bg-transparent py-2 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
           />
         </div>
@@ -67,7 +70,9 @@ export function NewsletterForm({
       </div>
       {state === "error" ? (
         <p id="nl-error" className="mt-3 text-sm text-destructive">
-          {t(e("Bitte gib eine gültige E-Mail-Adresse ein.", "Please enter a valid email address."))}
+          {t(
+            e("Bitte gib eine gültige E-Mail-Adresse ein.", "Please enter a valid email address."),
+          )}
         </p>
       ) : null}
     </form>

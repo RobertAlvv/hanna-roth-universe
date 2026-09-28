@@ -19,8 +19,8 @@ const columns = [
     heading: e("Professionell", "Professional"),
     links: [
       { to: "/press", label: e("Presse", "Press") },
-      { to: "/wall-of-love", label: e("Wall of Love", "Wall of Love") },
-      { to: "/newsletter", label: e("Newsletter", "Newsletter") },
+      { to: "/wall-of-love", label: e("Leserstimmen", "Wall of Love") },
+      { to: "/newsletter", label: e("Rundbrief", "Newsletter") },
       { to: "/contact", label: e("Kontakt", "Contact") },
     ],
   },
@@ -52,7 +52,10 @@ export function Footer() {
               <ul className="mt-6 space-y-3">
                 {col.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="link-underline text-sm text-foreground/80 hover:text-primary">
+                    <Link
+                      to={l.to}
+                      className="link-underline text-sm text-foreground/80 hover:text-primary"
+                    >
                       {t(l.label)}
                     </Link>
                   </li>
@@ -62,7 +65,9 @@ export function Footer() {
           ))}
 
           <div>
-            <h2 className="label-caps text-[0.65rem] text-primary">{t(e("Newsletter", "Newsletter"))}</h2>
+            <h2 className="label-caps text-[0.65rem] text-primary">
+              {t(e("Rundbrief", "Newsletter"))}
+            </h2>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
               {t(
                 e(
@@ -91,10 +96,16 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-6 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link to="/privacy" className="label-caps text-[0.62rem] text-muted-foreground hover:text-primary">
+            <Link
+              to="/privacy"
+              className="label-caps text-[0.62rem] text-muted-foreground hover:text-primary"
+            >
               {t(e("Datenschutz", "Privacy Policy"))}
             </Link>
-            <Link to="/terms" className="label-caps text-[0.62rem] text-muted-foreground hover:text-primary">
+            <Link
+              to="/terms"
+              className="label-caps text-[0.62rem] text-muted-foreground hover:text-primary"
+            >
               {t(e("Nutzungsbedingungen", "Terms of Use"))}
             </Link>
             <span className="label-caps text-[0.62rem] text-muted-foreground">

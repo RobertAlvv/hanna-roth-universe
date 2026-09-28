@@ -7,13 +7,13 @@ import texture from "@/assets/newsletter-hanna.jpg";
 export const Route = createFileRoute("/newsletter")({
   head: () => ({
     meta: [
-      { title: "Newsletter — Hanna Roth" },
+      { title: "Rundbrief — Hanna Roth" },
       {
         name: "description",
         content:
-          "Der Newsletter von Hanna Roth: neue Bücher, Termine und ein Gedicht, das nirgendwo sonst erscheint.",
+          "Der Rundbrief von Hanna Roth: neue Bücher, Termine und ein Gedicht, das nirgendwo sonst erscheint.",
       },
-      { property: "og:title", content: "Newsletter — Hanna Roth" },
+      { property: "og:title", content: "Rundbrief — Hanna Roth" },
       { property: "og:description", content: "Briefe von Hanna Roth, ein paar Mal im Jahr." },
       { property: "og:url", content: "/newsletter" },
     ],
@@ -28,7 +28,7 @@ function NewsletterPage() {
   return (
     <>
       <PageHeader
-        label={t(e("Newsletter", "Newsletter"))}
+        label={t(e("Rundbrief", "Newsletter"))}
         title={t(e("Ein Brief, ein paar Mal im Jahr", "A letter, a few times a year"))}
         intro={t(
           e(

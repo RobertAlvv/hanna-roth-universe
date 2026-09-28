@@ -27,20 +27,36 @@ function schema(t: (entry: { de: string; en: string }) => string) {
     email: z
       .string()
       .trim()
-      .email(t(e("Bitte gib eine gültige E-Mail-Adresse ein.", "Please enter a valid email address.")))
+      .email(
+        t(e("Bitte gib eine gültige E-Mail-Adresse ein.", "Please enter a valid email address.")),
+      )
       .max(255),
-    org: z.string().trim().max(120, t(e("Maximal 120 Zeichen.", "Maximum 120 characters."))),
+    org: z
+      .string()
+      .trim()
+      .max(120, t(e("Maximal 120 Zeichen.", "Maximum 120 characters."))),
     city: z
       .string()
       .trim()
       .min(2, t(e("Bitte gib den Ort an.", "Please enter the location.")))
       .max(120),
     date: z.string().trim().max(60),
-    format: z.string().trim().min(1, t(e("Bitte wähle ein Format.", "Please choose a format."))),
+    format: z
+      .string()
+      .trim()
+      .min(1, t(e("Bitte wähle ein Format.", "Please choose a format."))),
     message: z
       .string()
       .trim()
-      .min(20, t(e("Bitte beschreibe dein Vorhaben in mindestens 20 Zeichen.", "Please describe your idea in at least 20 characters.")))
+      .min(
+        20,
+        t(
+          e(
+            "Bitte beschreibe dein Vorhaben in mindestens 20 Zeichen.",
+            "Please describe your idea in at least 20 characters.",
+          ),
+        ),
+      )
       .max(1000, t(e("Maximal 1000 Zeichen.", "Maximum 1000 characters."))),
   });
 }
@@ -91,9 +107,13 @@ export function BookingForm() {
         <dl className="mt-10 divide-y divide-border border-y border-border">
           <Summary label={t(e("Name", "Name"))} value={sent.name} />
           <Summary label={t(e("E-Mail", "Email"))} value={sent.email} />
-          {sent.org ? <Summary label={t(e("Organisation", "Organisation"))} value={sent.org} /> : null}
+          {sent.org ? (
+            <Summary label={t(e("Organisation", "Organisation"))} value={sent.org} />
+          ) : null}
           <Summary label={t(e("Ort", "Location"))} value={sent.city} />
-          {sent.date ? <Summary label={t(e("Wunschdatum", "Preferred date"))} value={sent.date} /> : null}
+          {sent.date ? (
+            <Summary label={t(e("Wunschdatum", "Preferred date"))} value={sent.date} />
+          ) : null}
           <Summary label={t(e("Format", "Format"))} value={sent.format} />
           <Summary label={t(e("Nachricht", "Message"))} value={sent.message} />
         </dl>
@@ -112,7 +132,7 @@ export function BookingForm() {
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
           {t(
             e(
-              "Dies ist ein visuelles Mockup — das Formular versendet keine Daten.",
+              "Dies ist eine Demoversion — das Formular versendet keine Daten.",
               "This is a visual mockup — the form does not send any data.",
             ),
           )}
@@ -202,11 +222,7 @@ export function BookingForm() {
           className="mt-2 w-full resize-none border-b border-input bg-transparent py-2 text-base text-foreground focus:border-primary focus:outline-none"
         />
         <div className="mt-2 flex items-baseline justify-between gap-4">
-          {errors.message ? (
-            <p className="text-sm text-destructive">{errors.message}</p>
-          ) : (
-            <span />
-          )}
+          {errors.message ? <p className="text-sm text-destructive">{errors.message}</p> : <span />}
           <span className="label-caps text-[0.55rem] text-muted-foreground">
             {values.message.length}/1000
           </span>
@@ -221,7 +237,7 @@ export function BookingForm() {
       <p className="text-xs leading-relaxed text-muted-foreground">
         {t(
           e(
-            "Dies ist ein visuelles Mockup — das Formular versendet keine Daten.",
+            "Dies ist eine Demoversion — das Formular versendet keine Daten.",
             "This is a visual mockup — the form does not send any data.",
           ),
         )}

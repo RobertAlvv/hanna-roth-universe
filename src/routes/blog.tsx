@@ -63,7 +63,7 @@ function BlogPage() {
                 className={`aspect-[4/3] w-full object-cover ${i % 2 ? "lg:order-2" : ""}`}
               />
               <div>
-                <p className="label-caps text-[0.6rem] text-muted-foreground">{post.date}</p>
+                <p className="label-caps text-[0.6rem] text-muted-foreground">{t(post.date)}</p>
                 <h2 className="mt-4 font-display text-[clamp(1.8rem,4vw,3rem)] leading-tight text-primary">
                   {t(post.title)}
                 </h2>

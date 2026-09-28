@@ -12,7 +12,12 @@ export const Route = createFileRoute("/books/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Buch nicht gefunden — Hanna Roth" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Buch nicht gefunden — Hanna Roth" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const title = `${loaderData.title} — Hanna Roth`;
     return {
@@ -49,10 +54,10 @@ function BookDetail() {
         <div className="mt-12 grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <img
             src={book.cover}
-            alt={`[BOOK COVER] ${book.title}`}
+            alt={t(e(`Buchcover: ${book.title}`, `Book cover: ${book.title}`))}
             width={912}
             height={1200}
-            className="w-full object-cover"
+            className="block h-auto w-full object-contain"
           />
           <div>
             <p className="label-caps text-[0.6rem] text-muted-foreground">
@@ -61,8 +66,12 @@ function BookDetail() {
             <h1 className="mt-5 font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] text-primary">
               {book.title}
             </h1>
-            <p className="mt-4 font-display text-2xl italic text-foreground/70">{t(book.subtitle)}</p>
-            <p className="mt-8 max-w-xl whitespace-pre-line text-lg leading-relaxed text-foreground/80">{t(book.short)}</p>
+            <p className="mt-4 font-display text-2xl italic text-foreground/70">
+              {t(book.subtitle)}
+            </p>
+            <p className="mt-8 max-w-xl whitespace-pre-line text-lg leading-relaxed text-foreground/80">
+              {t(book.short)}
+            </p>
             <a
               href={
                 book.slug === "herz-gegen-kopf"
@@ -73,7 +82,7 @@ function BookDetail() {
                       ? "https://www.amazon.de/Spiegel-Welt-Life-Story-story-one/dp/3711527191"
                       : book.slug === "in-between-humans"
                         ? "https://www.amazon.de/Zwischenmenschlich-Schnipsel-Zwanziger-Hanna-Roth/dp/3819455094"
-                      : "[AMAZON BOOK LINK]"
+                        : "[AMAZON BOOK LINK]"
               }
               target="_blank"
               rel="noopener noreferrer"
@@ -97,7 +106,9 @@ function BookDetail() {
 
       <section className="bg-secondary/40 py-24 md:py-32">
         <div className="mx-auto max-w-3xl px-6 text-center md:px-10">
-          <p className="label-caps text-[0.62rem] text-primary/70">{t(e("Leseprobe", "Excerpt"))}</p>
+          <p className="label-caps text-[0.62rem] text-primary/70">
+            {t(e("Leseprobe", "Excerpt"))}
+          </p>
           <blockquote className="mt-8 whitespace-pre-line font-display text-[clamp(1.6rem,3.5vw,2.6rem)] leading-[1.35] text-primary">
             {t(book.excerpt)}
           </blockquote>
@@ -188,9 +199,9 @@ function BookDetail() {
                 <div className="overflow-hidden bg-muted">
                   <img
                     src={b.cover}
-                    alt={`[BOOK COVER] ${b.title}`}
+                    alt={t(e(`Buchcover: ${b.title}`, `Book cover: ${b.title}`))}
                     loading="lazy"
-                    className="w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]"
+                    className="block h-auto w-full object-contain"
                   />
                 </div>
                 <h3 className="mt-4 font-display text-xl text-primary">{b.title}</h3>

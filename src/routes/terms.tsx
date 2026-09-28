@@ -26,7 +26,7 @@ function TermsPage() {
     {
       h: e("Medieninhaberin", "Site owner"),
       p: e(
-        `Hanna Roth — Autorin, Dichterin, Illustratorin. ${contactPlaceholders.city}. [FULL LEGAL ADDRESS] · ${contactPlaceholders.general}`,
+        `Hanna Roth — Autorin, Dichterin, Illustratorin. ${contactPlaceholders.city}. [VOLLSTÄNDIGE RECHTSANSCHRIFT] · ${contactPlaceholders.general}`,
         `Hanna Roth — author, poet, illustrator. ${contactPlaceholders.city}. [FULL LEGAL ADDRESS] · ${contactPlaceholders.general}`,
       ),
     },
@@ -40,7 +40,7 @@ function TermsPage() {
     {
       h: e("Bildnachweis", "Image credits"),
       p: e(
-        "Autorinnenfotos: © [PHOTOGRAPHER]. Illustrationen: © Hanna Roth. Weitere Motive: [IMAGE CREDITS].",
+        "Autorinnenfotos: © [FOTOGRAF:IN]. Illustrationen: © Hanna Roth. Weitere Motive: [BILDNACHWEISE].",
         "Author photographs: © [PHOTOGRAPHER]. Illustrations: © Hanna Roth. Further imagery: [IMAGE CREDITS].",
       ),
     },
@@ -60,7 +60,7 @@ function TermsPage() {
         title={t(e("Impressum", "Legal notice"))}
         intro={t(
           e(
-            "Platzhalterangaben für das Mockup — die endgültigen Daten werden vor dem Livegang ergänzt.",
+            "Vorläufige Platzhalter — die endgültigen Angaben werden vor der Veröffentlichung ergänzt.",
             "Placeholder details for the mockup — final information will be added before launch.",
           ),
         )}

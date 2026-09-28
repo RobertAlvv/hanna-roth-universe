@@ -7,14 +7,17 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/wall-of-love")({
   head: () => ({
     meta: [
-      { title: "Wall of Love — Hanna Roth" },
+      { title: "Leserstimmen — Hanna Roth" },
       {
         name: "description",
         content:
           "Stimmen von Leserinnen und Lesern über die Bücher von Hanna Roth — eine Wand aus Zitaten und Zuschriften.",
       },
-      { property: "og:title", content: "Wall of Love — Hanna Roth" },
-      { property: "og:description", content: "Was Leserinnen und Leser über Hanna Roths Bücher sagen." },
+      { property: "og:title", content: "Leserstimmen — Hanna Roth" },
+      {
+        property: "og:description",
+        content: "Was Leserinnen und Leser über Hanna Roths Bücher sagen.",
+      },
       { property: "og:url", content: "/wall-of-love" },
     ],
     links: [{ rel: "canonical", href: "/wall-of-love" }],
@@ -34,7 +37,7 @@ function WallPage() {
   return (
     <>
       <PageHeader
-        label={t(e("Wall of Love", "Wall of Love"))}
+        label={t(e("Leserstimmen", "Wall of Love"))}
         title={t(e("Was Leserinnen und Leser sagen", "What readers say"))}
         intro={t(
           e(

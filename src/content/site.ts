@@ -12,12 +12,12 @@ export const BLOG_URL = "https://irgendwannmalnewyork.blogspot.com/2026/07/28-an
 export const contactPlaceholders = {
   general: "hannaroth8@gmail.com",
   press: "hannaroth8@gmail.com",
-  booking: "[BOOKING EMAIL]",
+  booking: e("[BUCHUNGS-E-MAIL]", "[BOOKING EMAIL]"),
   city: "",
 };
 
 export const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/hannaroth.author/" },
+  { label: "Instagram", href: "https://www.instagram.com/hannaroth.writes/" },
   { label: "Facebook", href: "https://www.facebook.com/hanna.roth.355/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hanna-roth-090b23347/" },
   { label: "Blog", href: BLOG_URL },
@@ -43,12 +43,12 @@ export const upcomingEvents: EventItem[] = [
     month: e("Aug", "Aug"),
     city: "Salzburg",
     venue: "BWS Gnigl/Schallmoos, Fritschgasse 5",
-    title: e("CITY ENCOUNTERS — Writing Workshop", "CITY ENCOUNTERS — Writing Workshop"),
+    title: e("CITY ENCOUNTERS – Schreibwerkstatt", "CITY ENCOUNTERS — Writing Workshop"),
     description: e(
-      "Writing workshops in collaboration with INFLUX and Stadt Salzburg.",
+      "Schreibwerkstätten in Zusammenarbeit mit INFLUX und der Stadt Salzburg.",
       "Writing workshops in collaboration with INFLUX and Stadt Salzburg.",
     ),
-    kind: e("Workshop", "Workshop"),
+    kind: e("Werkstatt", "Workshop"),
   },
   {
     iso: "2026-08-14",
@@ -57,12 +57,12 @@ export const upcomingEvents: EventItem[] = [
     month: e("Aug", "Aug"),
     city: "Salzburg",
     venue: "Spielplatz Johann-Elias-Straße",
-    title: e("CITY ENCOUNTERS — Writing Workshop", "CITY ENCOUNTERS — Writing Workshop"),
+    title: e("CITY ENCOUNTERS – Schreibwerkstatt", "CITY ENCOUNTERS — Writing Workshop"),
     description: e(
-      "Writing workshops in collaboration with INFLUX and Stadt Salzburg.",
+      "Schreibwerkstätten in Zusammenarbeit mit INFLUX und der Stadt Salzburg.",
       "Writing workshops in collaboration with INFLUX and Stadt Salzburg.",
     ),
-    kind: e("Workshop", "Workshop"),
+    kind: e("Werkstatt", "Workshop"),
   },
   {
     iso: "2026-09-20",
@@ -71,9 +71,9 @@ export const upcomingEvents: EventItem[] = [
     month: e("Sep", "Sep"),
     city: "Salzburg",
     venue: "ABZ Haus der Möglichkeiten",
-    title: e("CITY ENCOUNTERS Finale", "CITY ENCOUNTERS Finale"),
+    title: e("CITY ENCOUNTERS – Abschlussveranstaltung", "CITY ENCOUNTERS Finale"),
     description: e(
-      "Performance/Workshop/Get together with all participating projects.",
+      "Abschlussveranstaltung mit Aufführung, Schreibwerkstatt und Begegnung aller beteiligten Projekte.",
       "Performance/Workshop/Get together with all participating projects.",
     ),
     kind: e("Finale", "Finale"),
@@ -87,7 +87,7 @@ export const pastEvents: EventItem[] = [
     day: "14",
     month: e("Mai", "May"),
     city: "Wien",
-    venue: "[VENUE]",
+    venue: "[VERANSTALTUNGSORT]",
     title: e("Literaturfestival — Podiumsgespräch", "Literature Festival — Panel"),
     description: e(
       "Gespräch über Mehrsprachigkeit in der zeitgenössischen Lyrik.",
@@ -101,7 +101,7 @@ export const pastEvents: EventItem[] = [
     day: "08",
     month: e("Mär", "Mar"),
     city: "Innsbruck",
-    venue: "[VENUE]",
+    venue: "[VERANSTALTUNGSORT]",
     title: e("Lesung im Buchladen", "Bookshop Reading"),
     description: e(
       "Ein Abend bei Kerzenlicht mit Texten aus Herz gegen Kopf.",
@@ -111,20 +111,31 @@ export const pastEvents: EventItem[] = [
   },
 ];
 
-
 export const bookingFormats: Entry[] = [
   e("Lesungen", "Readings"),
   e("Literarische Veranstaltungen", "Literary events"),
   e("Vorträge & Gespräche", "Talks & conversations"),
   e("Interviews", "Interviews"),
-  e("Schreibworkshops", "Writing workshops"),
+  e("Schreibwerkstätten", "Writing workshops"),
   e("Weitere professionelle Auftritte", "Other professional appearances"),
 ];
 
 export const gallery = [
-  { src: eventReading, alt: e("Lesung in einer Buchhandlung", "Reading in a bookshop"), span: "tall" },
-  { src: stillDesk, alt: e("Notizbuch und Tee auf Leinen", "Notebook and tea on linen"), span: "wide" },
-  { src: eventLaunch, alt: e("Buchpräsentation am Abend", "Book launch in the evening"), span: "tall" },
+  {
+    src: eventReading,
+    alt: e("Lesung in einer Buchhandlung", "Reading in a bookshop"),
+    span: "tall",
+  },
+  {
+    src: stillDesk,
+    alt: e("Notizbuch und Tee auf Leinen", "Notebook and tea on linen"),
+    span: "wide",
+  },
+  {
+    src: eventLaunch,
+    alt: e("Buchpräsentation am Abend", "Book launch in the evening"),
+    span: "tall",
+  },
   { src: portrait, alt: e("Porträt von Hanna Roth", "Portrait of Hanna Roth"), span: "normal" },
   { src: heroHanna, alt: e("Hanna Roth am Fenster", "Hanna Roth by the window"), span: "wide" },
 ];
@@ -151,7 +162,10 @@ export const wallOfLove: Quote[] = [
     size: "md",
   },
   {
-    text: e("Die Gedichte verdienen es, gelesen und verstanden zu werden.", "The poems deserve to be read and understood."),
+    text: e(
+      "Die Gedichte verdienen es, gelesen und verstanden zu werden.",
+      "The poems deserve to be read and understood.",
+    ),
     author: "Thomas",
     role: e("Rezension", "Review"),
     size: "sm",
@@ -176,7 +190,7 @@ export const wallOfLove: Quote[] = [
   },
   {
     text: e(
-      "Ein Poetry Slam zum Lesen. Ein schönes Werk für den Abend oder den sonntäglichen Kaffee, ganz besonders, wenn man ein bisschen mit sich und seinen Gedanken allein sein will.",
+      "Bühnenpoesie zum Lesen. Ein schönes Werk für den Abend oder den sonntäglichen Kaffee, ganz besonders, wenn man ein bisschen mit sich und seinen Gedanken allein sein will.",
       "A poetry slam to read. A beautiful work for the evening or the Sunday coffee, especially when you want to be alone with yourself and your thoughts for a little while.",
     ),
     author: "Sarah",
@@ -206,31 +220,31 @@ export const wallOfLove: Quote[] = [
 export const blogPosts = [
   {
     image: stillDesk,
-    date: "Juli 21, 2026",
-    title: e("Über das Schreiben am Morgen", "28 and counting"),
+    date: e("21. Juli 2026", "July 21, 2026"),
+    title: e("28 und es geht weiter", "28 and counting"),
     excerpt: e(
-      "Warum die ersten dreißig Minuten des Tages die ehrlichsten sind — und was passiert, wenn man sie nicht verteidigt.",
+      "Hallo, ich bin's. Ich habe mich gefragt, ob du mich nach all den Jahren wohl treffen möchtest. *",
       "Hello, it's me, I was wondering if after all these years you'd like to meet. *",
     ),
   },
   {
     image: eventReading,
-    date: "März 17, 2024",
-    title: e("Notizen von einer Lesereise", "Anna-Maria - Sensitivity and idealism"),
+    date: e("17. März 2024", "March 17, 2024"),
+    title: e("Anna-Maria – Sensibilität und Idealismus", "Anna-Maria - Sensitivity and idealism"),
     href: "https://irgendwannmalnewyork.blogspot.com/2024/03/anna-maria-sensitivity-and-idealism.html",
     excerpt: e(
-      "Kleine Städte, kalte Bahnhöfe, und Menschen, die nach der Lesung noch bleiben.",
+      "Über meinen Bruder Stefan lerne ich Anna-Maria, die Protagonistin dieses Textes, zunächst durch Erzählungen kennen, bevor ich ihr zum ersten Mal persönlich begegne.",
       "I first get to know Anna-Maria, the protagonist of this text, verbally through my brother Stefan before I see her for the first time.",
     ),
   },
   {
     image: eventLaunch,
-    date: "[DATE]",
-    title: e("Was ein Buch mit einem macht", "Günther - Piano Man"),
+    date: e("[DATUM]", "[DATE]"),
+    title: e("Günther – Piano Man", "Günther - Piano Man"),
     href: "https://irgendwannmalnewyork.blogspot.com/2024/03/gunther-piano-man.html",
     excerpt: e(
-      "Über den Moment, in dem ein Text nicht mehr mir gehört, sondern den Leserinnen und Lesern.",
-      "Die hier vorgestellte Person stellt wohl die speziellste in dieser Serie für mich dar, da wir uns vor dem Interview nur ein einziges Mal persönlich gesehen hatten",
+      "Die hier vorgestellte Person ist für mich wohl die ungewöhnlichste in dieser Reihe, da wir uns vor dem Interview nur ein einziges Mal persönlich begegnet waren.",
+      "The person featured here is probably the most unusual in this series for me, since we had met in person only once before the interview.",
     ),
   },
 ];

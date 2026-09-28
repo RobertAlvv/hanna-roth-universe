@@ -79,7 +79,7 @@ function PressPage() {
           <p className="max-w-3xl font-display text-2xl leading-relaxed text-primary sm:text-3xl">
             {t(
               e(
-                "Hanna Roth ist Autorin, Dichterin und Illustratorin aus Österreich. Sie schreibt auf Deutsch und Englisch, zeichnet in Tusche und Aquarell und liest ihre Texte regelmäßig vor Publikum.",
+                "Hanna Roth (geb. 1998 in Linz) studierte Vergleichende Literaturwissenschaft und Kulturwissenschaften in Salzburg. Seit ihrem achten Lebensjahr erkundet sie Themen wie psychische Gesundheit, Natur, Feminismus und Reisen in mehrsprachigen Gedichten, Reflexionen und Erzählungen. Zu ihren veröffentlichten Werken zählen „Mirror of the World“ (2024), „Herz gegen Kopf“ (2024) und „In Between Humans“ (2026).",
                 "Hanna Roth (b. 1998, Linz) studied Comparative Literature and Cultural Studies in Salzburg. Writing since age eight, she explores mental health, nature, feminism, and travel through multilingual poetry, reflections, and stories. Her published works include Mirror of the world (2024), Herz gegen Kopf (2024), and In between humans (2026).",
               ),
             )}

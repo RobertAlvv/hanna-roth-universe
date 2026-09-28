@@ -15,13 +15,13 @@ import feedHerz from "@/assets/feed-herz-transparent.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hanna Roth — Words from the Heart" },
+      { title: "Hanna Roth — Worte aus dem Herzen" },
       {
         name: "description",
         content:
           "Hanna Roth ist Autorin, Dichterin und Illustratorin aus Österreich. Bücher, Lesungen, Texte und ihr kreatives Universum.",
       },
-      { property: "og:title", content: "Hanna Roth — Words from the Heart" },
+      { property: "og:title", content: "Hanna Roth — Worte aus dem Herzen" },
       {
         property: "og:description",
         content: "Bücher, Lesungen und Worte der österreichischen Autorin Hanna Roth.",
@@ -46,7 +46,7 @@ function Home() {
       <section className="relative -mt-[5.5rem] pt-[5.5rem]">
         <div className="mx-auto grid max-w-[92rem] items-end gap-10 px-6 pt-14 pb-16 md:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:pt-24 lg:pb-28">
           <div className="rise-in">
-            <Label>{t(e("Autorin · Dichterin · Illustratorin", "author, poet, artist"))}</Label>
+            <Label>{t(e("Autorin · Dichterin · Künstlerin", "author, poet, artist"))}</Label>
             <h1 className="mt-8 font-display text-[clamp(3rem,9vw,7rem)] leading-[0.9] text-primary">
               <span className="uppercase tracking-[0.06em]">Hanna</span>
               <br />
@@ -61,20 +61,27 @@ function Home() {
               )}
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <ButtonLink to="/books">{t(e("Die Bücher entdecken", "Discover the books"))}</ButtonLink>
+              <ButtonLink to="/books">
+                {t(e("Die Bücher entdecken", "Discover the books"))}
+              </ButtonLink>
               <TextLink to="/about">{t(e("Ihre Geschichte lesen", "Read her story"))}</TextLink>
             </div>
           </div>
 
           <div className="relative">
             <div className="aspect-[3/2] overflow-hidden">
-            <img
-              src={heroHanna}
-              alt={t(e("Hanna Roth am Fenster mit Notizbuch", "Hanna Roth by the window with a notebook"))}
-              width={1600}
-              height={1104}
-              className="h-full w-full object-cover object-top"
-            />
+              <img
+                src={heroHanna}
+                alt={t(
+                  e(
+                    "Hanna Roth am Fenster mit Notizbuch",
+                    "Hanna Roth by the window with a notebook",
+                  ),
+                )}
+                width={1600}
+                height={1104}
+                className="h-full w-full object-cover object-top"
+              />
             </div>
             <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">
               [Hanna Roth] — {t(e("Salzburg, Österreich", "Salzburg, Austria"))}
@@ -99,7 +106,7 @@ function Home() {
             <p className="mt-8 text-lg leading-relaxed text-foreground/80">
               {t(
                 e(
-                  "Ich schreibe Gedichte und kurze Prosa, ich zeichne, und ich lese vor Menschen, die zuhören wollen. Meine Bücher handeln von Nähe, von Sprache und von den kleinen Bewegungen zwischen zwei Menschen.",
+                  "In meinen Büchern geht es um Gefühle, das Menschsein, das Aufwachsen als Mädchen, Familie und Liebe – kurz: um das, woraus das Leben und die Liebe gemacht sind.",
                   "My books are about feelings, about humanity, about girlhood, family, and love - in short, about what life and love are made of",
                 ),
               )}
@@ -133,11 +140,11 @@ function Home() {
                 <div className="overflow-hidden bg-muted">
                   <img
                     src={book.cover}
-                    alt={`[BOOK COVER] ${book.title}`}
+                    alt={t(e(`Buchcover: ${book.title}`, `Book cover: ${book.title}`))}
                     loading="lazy"
                     width={912}
                     height={1200}
-                    className="w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                    className="block h-auto w-full object-contain"
                   />
                 </div>
                 <p className="label-caps mt-6 text-[0.6rem] text-muted-foreground">
@@ -166,7 +173,7 @@ function Home() {
           <blockquote className="font-display text-[clamp(1.8rem,4vw,3rem)] leading-[1.25] text-primary">
             {t(
               e(
-                "„Ich halte das Wasser still, nur einen Atemzug lang — lange genug, um zu sehen, wer da bleibt.“",
+                "Es kommt immer darauf an, dass wir achtsam und freundlich mit uns selbst, mit anderen und mit der Natur umgehen.",
                 "It always matters if we treat ourselves, others, or nature carefully and kindly.",
               ),
             )}
@@ -201,7 +208,7 @@ function Home() {
                   className="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]"
                 />
               </div>
-              <p className="label-caps mt-5 text-[0.6rem] text-muted-foreground">{post.date}</p>
+              <p className="label-caps mt-5 text-[0.6rem] text-muted-foreground">{t(post.date)}</p>
               <h3 className="mt-3 font-display text-2xl text-primary">{t(post.title)}</h3>
               <p className="mt-3 text-sm leading-relaxed text-foreground/75">{t(post.excerpt)}</p>
               <a
@@ -231,7 +238,7 @@ function Home() {
           </div>
           <ul className="divide-y divide-border border-t border-border">
             {upcomingEvents.slice(0, 3).map((ev) => (
-              <li key={ev.title.en} className="grid gap-3 py-7 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <li key={ev.iso} className="grid gap-3 py-7 sm:grid-cols-[8rem_1fr] sm:gap-8">
                 <p className="label-caps text-[0.62rem] text-primary/80">{t(ev.date)}</p>
                 <div>
                   <h3 className="font-display text-2xl text-primary">{t(ev.title)}</h3>
@@ -247,7 +254,7 @@ function Home() {
 
       {/* Wall of love glimpse */}
       <Section className="py-24 md:py-32">
-        <Label>{t(e("The Wall of Love", "The Wall of Love"))}</Label>
+        <Label>{t(e("Leserstimmen", "The Wall of Love"))}</Label>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {wallOfLove.slice(0, 3).map((q) => (
             <figure key={q.author + q.text.en} className="border-t border-primary/20 pt-6">

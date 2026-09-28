@@ -37,7 +37,10 @@ function ContactPage() {
 
     const form = ev.currentTarget;
     const data = new FormData(form);
-    data.append("_subject", `Contact form: ${data.get("subject") ?? ""}`);
+    data.append(
+      "_subject",
+      `${t(e("Kontaktformular", "Contact form"))}: ${data.get("subject") ?? ""}`,
+    );
     data.append("_captcha", "false");
 
     try {
@@ -48,7 +51,8 @@ function ContactPage() {
       });
 
       const result = (await response.json()) as { success?: boolean };
-      if (!response.ok || result.success === false) throw new Error("Contact form submission failed");
+      if (!response.ok || result.success === false)
+        throw new Error("Contact form submission failed");
 
       form.reset();
       setSent(true);
@@ -81,7 +85,10 @@ function ContactPage() {
           >
             <div className="grid gap-8 sm:grid-cols-2">
               <div>
-                <label htmlFor="c-name" className="label-caps block text-[0.58rem] text-muted-foreground">
+                <label
+                  htmlFor="c-name"
+                  className="label-caps block text-[0.58rem] text-muted-foreground"
+                >
                   {t(e("Name", "Name"))}
                 </label>
                 <input
@@ -92,7 +99,10 @@ function ContactPage() {
                 />
               </div>
               <div>
-                <label htmlFor="c-mail" className="label-caps block text-[0.58rem] text-muted-foreground">
+                <label
+                  htmlFor="c-mail"
+                  className="label-caps block text-[0.58rem] text-muted-foreground"
+                >
                   {t(e("E-Mail", "Email"))}
                 </label>
                 <input
@@ -105,7 +115,10 @@ function ContactPage() {
               </div>
             </div>
             <div>
-              <label htmlFor="c-subject" className="label-caps block text-[0.58rem] text-muted-foreground">
+              <label
+                htmlFor="c-subject"
+                className="label-caps block text-[0.58rem] text-muted-foreground"
+              >
                 {t(e("Betreff", "Subject"))}
               </label>
               <select
@@ -120,7 +133,10 @@ function ContactPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="c-msg" className="label-caps block text-[0.58rem] text-muted-foreground">
+              <label
+                htmlFor="c-msg"
+                className="label-caps block text-[0.58rem] text-muted-foreground"
+              >
                 {t(e("Nachricht", "Message"))}
               </label>
               <textarea
@@ -149,13 +165,13 @@ function ContactPage() {
                     ),
                   )
                 : sent
-                ? t(
-                    e(
-                      "Danke — deine Nachricht wurde gesendet.",
-                      "Thank you — your message has been sent.",
-                    ),
-                  )
-                : null}
+                  ? t(
+                      e(
+                        "Danke — deine Nachricht wurde gesendet.",
+                        "Thank you — your message has been sent.",
+                      ),
+                    )
+                  : null}
             </p>
           </form>
 

@@ -98,9 +98,16 @@ export function EventCalendar({ events }: { events: EventItem[] }) {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-7 gap-px" role="grid" aria-label={t(e("Veranstaltungskalender", "Event calendar"))}>
+        <div
+          className="mt-6 grid grid-cols-7 gap-px"
+          role="grid"
+          aria-label={t(e("Veranstaltungskalender", "Event calendar"))}
+        >
           {WEEKDAYS.map((w) => (
-            <div key={w.en} className="label-caps pb-3 text-center text-[0.55rem] text-muted-foreground">
+            <div
+              key={w.en}
+              className="label-caps pb-3 text-center text-[0.55rem] text-muted-foreground"
+            >
               {t(w)}
             </div>
           ))}
@@ -162,13 +169,15 @@ export function EventCalendar({ events }: { events: EventItem[] }) {
                 {t(ev.kind)} · {ev.city} · {ev.venue}
               </p>
               <h4 className="mt-4 font-display text-2xl text-primary">{t(ev.title)}</h4>
-              <p className="mt-4 text-base leading-relaxed text-foreground/80">{t(ev.description)}</p>
+              <p className="mt-4 text-base leading-relaxed text-foreground/80">
+                {t(ev.description)}
+              </p>
               <a
                 href="[TICKET LINK]"
                 lang={lang}
                 className="label-caps mt-8 inline-flex min-h-11 items-center border border-primary/40 px-6 text-[0.6rem] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
               >
-                {t(e("Tickets & Infos", "Tickets & info"))}
+                {t(e("Eintrittskarten und Informationen", "Tickets & info"))}
               </a>
             </article>
           ))

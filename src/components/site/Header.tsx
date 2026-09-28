@@ -11,7 +11,7 @@ const nav = [
   { to: "/books", label: e("Bücher", "Books") },
   { to: "/about", label: e("Über mich", "About Me") },
   { to: "/events", label: e("Veranstaltungen", "Events") },
-  { to: "/wall-of-love", label: e("Wall of Love", "Wall of Love") },
+  { to: "/wall-of-love", label: e("Leserstimmen", "Wall of Love") },
   { to: "/press", label: e("Presse", "Press") },
 ] as const;
 
@@ -42,11 +42,18 @@ export function Header() {
       )}
     >
       <div className="mx-auto grid max-w-[92rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-6 py-5 md:px-10 lg:grid-cols-[auto_1fr_auto]">
-        <Link to="/" className="min-w-0" aria-label="Hanna Roth — Home">
+        <Link
+          to="/"
+          className="min-w-0"
+          aria-label={t(e("Hanna Roth — Startseite", "Hanna Roth — Home"))}
+        >
           <Wordmark size="md" />
         </Link>
 
-        <nav className="hidden justify-center lg:flex" aria-label={t(e("Hauptnavigation", "Main navigation"))}>
+        <nav
+          className="hidden justify-center lg:flex"
+          aria-label={t(e("Hauptnavigation", "Main navigation"))}
+        >
           <ul className="flex items-center gap-9">
             {nav.map((item) => (
               <li key={item.to}>
@@ -97,21 +104,26 @@ export function Header() {
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-6 pt-6" aria-label={t(e("Mobile Navigation", "Mobile navigation"))}>
+          <nav
+            className="flex-1 overflow-y-auto px-6 pt-6"
+            aria-label={t(e("Mobile Hauptnavigation", "Mobile navigation"))}
+          >
             <ul className="space-y-1">
-              {[{ to: "/", label: e("Startseite", "Home") }, ...nav, { to: "/contact", label: e("Kontakt", "Contact") }].map(
-                (item) => (
-                  <li key={item.to} className="rule-hairline">
-                    <Link
-                      to={item.to}
-                      onClick={() => setOpen(false)}
-                      className="block py-5 font-display text-3xl text-primary"
-                    >
-                      {t(item.label)}
-                    </Link>
-                  </li>
-                ),
-              )}
+              {[
+                { to: "/", label: e("Startseite", "Home") },
+                ...nav,
+                { to: "/contact", label: e("Kontakt", "Contact") },
+              ].map((item) => (
+                <li key={item.to} className="rule-hairline">
+                  <Link
+                    to={item.to}
+                    onClick={() => setOpen(false)}
+                    className="block py-5 font-display text-3xl text-primary"
+                  >
+                    {t(item.label)}
+                  </Link>
+                </li>
+              ))}
             </ul>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">

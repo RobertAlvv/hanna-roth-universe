@@ -58,7 +58,9 @@ function BooksPage() {
             aria-pressed={filter === "all"}
             className={cn(
               "label-caps text-[0.62rem] transition-opacity",
-              filter === "all" ? "text-primary underline underline-offset-4" : "text-muted-foreground",
+              filter === "all"
+                ? "text-primary underline underline-offset-4"
+                : "text-muted-foreground",
             )}
           >
             {t(e("Alle", "All"))}
@@ -94,21 +96,14 @@ function BooksPage() {
                 i === 3 && "md:translate-y-24",
               )}
             >
-              <Link
-                to="/books/$slug"
-                params={{ slug: book.slug }}
-                className="group block aspect-[3/4] w-full overflow-hidden"
-              >
+              <Link to="/books/$slug" params={{ slug: book.slug }} className="block w-full">
                 <img
                   src={book.cover}
-                  alt={`[BOOK COVER] ${book.title}`}
+                  alt={t(e(`Buchcover: ${book.title}`, `Book cover: ${book.title}`))}
                   loading="lazy"
                   width={912}
                   height={1200}
-                  className={cn(
-                    "h-full w-full object-cover mix-blend-multiply transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]",
-                    i === 1 && "[clip-path:polygon(7%_5%,84%_2%,98%_6%,98%_93%,91%_98%,11%_100%,5%_92%)]",
-                  )}
+                  className="block h-auto w-full object-contain"
                 />
               </Link>
 
@@ -150,7 +145,7 @@ function BooksPage() {
               {t(e("Kein Buch verpassen", "Never miss a book"))}
             </h2>
             <TextLink to="/newsletter" className="mt-6">
-              {t(e("Zum Newsletter", "To the newsletter"))}
+              {t(e("Zum Rundbrief", "To the newsletter"))}
             </TextLink>
           </div>
           <NewsletterForm />

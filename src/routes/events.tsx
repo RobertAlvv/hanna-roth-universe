@@ -8,7 +8,6 @@ import { BookingForm } from "@/components/site/BookingForm";
 import { cn } from "@/lib/utils";
 import eventReading from "@/assets/events-hanna.jpg";
 
-
 export const Route = createFileRoute("/events")({
   head: () => ({
     meta: [
@@ -16,12 +15,12 @@ export const Route = createFileRoute("/events")({
       {
         name: "description",
         content:
-          "Kommende Lesungen, Buchpräsentationen und Workshops mit Hanna Roth — sowie Informationen zur Buchung.",
+          "Kommende Lesungen, Buchpräsentationen und Schreibwerkstätten mit Hanna Roth — sowie Informationen zur Buchung.",
       },
       { property: "og:title", content: "Veranstaltungen & Buchung — Hanna Roth" },
       {
         property: "og:description",
-        content: "Lesungen, Gespräche und Schreibworkshops mit Hanna Roth buchen.",
+        content: "Lesungen, Gespräche und Schreibwerkstätten mit Hanna Roth buchen.",
       },
       { property: "og:url", content: "/events" },
     ],
@@ -62,7 +61,7 @@ function EventsPage() {
         title={t(e("Veranstaltungen", "Events"))}
         intro={t(
           e(
-            "Lesungen, Buchpräsentationen und Workshops — meist in kleinen Räumen, immer mit Zeit für Gespräche danach.",
+            "Lesungen, Buchpräsentationen und Schreibwerkstätten — meist in kleinen Räumen, immer mit Zeit für Gespräche danach.",
             "Readings, book launches and workshops — mostly in small rooms, always with time for conversation afterwards.",
           ),
         )}
@@ -79,7 +78,11 @@ function EventsPage() {
       <Section className="py-8">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <Label>{t(e("Kommende Termine", "Upcoming dates"))}</Label>
-          <div className="flex border border-primary/30" role="group" aria-label={t(e("Ansicht", "View"))}>
+          <div
+            className="flex border border-primary/30"
+            role="group"
+            aria-label={t(e("Ansicht", "View"))}
+          >
             {(["list", "calendar"] as const).map((v) => (
               <button
                 key={v}
@@ -88,7 +91,9 @@ function EventsPage() {
                 aria-pressed={view === v}
                 className={cn(
                   "label-caps min-h-11 px-6 text-[0.6rem] transition-colors",
-                  view === v ? "bg-primary text-primary-foreground" : "text-primary hover:bg-primary/10",
+                  view === v
+                    ? "bg-primary text-primary-foreground"
+                    : "text-primary hover:bg-primary/10",
                 )}
               >
                 {v === "list" ? t(e("Liste", "List")) : t(e("Kalender", "Calendar"))}
@@ -100,7 +105,7 @@ function EventsPage() {
         {view === "list" ? (
           <ul className="mt-10">
             {upcomingEvents.map((item) => (
-              <EventRow key={item.title.en} item={item} />
+              <EventRow key={item.iso} item={item} />
             ))}
           </ul>
         ) : (
@@ -121,7 +126,7 @@ function EventsPage() {
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-foreground/80">
                 {t(
                   e(
-                    "Für Lesungen, Gespräche, Interviews und Workshops. Schreib mir kurz, worum es geht — ich melde mich persönlich zurück.",
+                    "Für Lesungen, Gespräche, Interviews und Schreibwerkstätten. Schreib mir kurz, worum es geht — ich melde mich persönlich zurück.",
                     "For readings, conversations, interviews and workshops. Write me a short note about your idea — I will reply personally.",
                   ),
                 )}
@@ -135,7 +140,7 @@ function EventsPage() {
                 ))}
               </ul>
               <p className="label-caps mt-10 text-[0.6rem] text-muted-foreground">
-                {t(e("Direkt", "Direct"))}: {contactPlaceholders.booking}
+                {t(e("Direkt", "Direct"))}: {t(contactPlaceholders.booking)}
               </p>
             </div>
 

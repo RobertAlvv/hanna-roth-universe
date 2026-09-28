@@ -26,28 +26,28 @@ function PrivacyPage() {
     {
       h: e("Verantwortlich", "Controller"),
       p: e(
-        `Hanna Roth, ${contactPlaceholders.city}. Kontakt: ${contactPlaceholders.general}. [FULL LEGAL ADDRESS]`,
+        `Hanna Roth, ${contactPlaceholders.city}. Kontakt: ${contactPlaceholders.general}. [VOLLSTÄNDIGE RECHTSANSCHRIFT]`,
         `Hanna Roth, ${contactPlaceholders.city}. Contact: ${contactPlaceholders.general}. [FULL LEGAL ADDRESS]`,
       ),
     },
     {
       h: e("Formulare", "Forms"),
       p: e(
-        "Angaben aus dem Kontakt- und Buchungsformular werden ausschließlich zur Beantwortung der Anfrage verwendet. [RETENTION PERIOD]",
+        "Angaben aus dem Kontakt- und Buchungsformular werden ausschließlich zur Beantwortung der Anfrage verwendet. [AUFBEWAHRUNGSDAUER]",
         "Details submitted through the contact and booking forms are used solely to answer the enquiry. [RETENTION PERIOD]",
       ),
     },
     {
-      h: e("Newsletter", "Newsletter"),
+      h: e("Rundbrief", "Newsletter"),
       p: e(
-        "Die E-Mail-Adresse wird nur für den Versand des Newsletters gespeichert. Eine Abmeldung ist jederzeit möglich. [NEWSLETTER PROVIDER]",
+        "Die E-Mail-Adresse wird nur für den Versand des Rundbriefs gespeichert. Eine Abmeldung ist jederzeit möglich. [ANBIETER DES RUNDBRIEFS]",
         "Your email address is stored only for sending the newsletter. You can unsubscribe at any time. [NEWSLETTER PROVIDER]",
       ),
     },
     {
       h: e("Cookies", "Cookies"),
       p: e(
-        "Diese Website verwendet nur technisch notwendige Cookies. [ANALYTICS DETAILS]",
+        "Diese Website verwendet nur technisch notwendige Cookies. [ANGABEN ZUR REICHWEITENMESSUNG]",
         "This website uses only technically necessary cookies. [ANALYTICS DETAILS]",
       ),
     },
@@ -67,7 +67,7 @@ function PrivacyPage() {
         title={t(e("Datenschutz", "Privacy"))}
         intro={t(
           e(
-            "Platzhaltertext für das Mockup — die finalen Formulierungen stammen aus der rechtlichen Prüfung.",
+            "Vorläufiger Platzhaltertext — die endgültigen Formulierungen folgen nach rechtlicher Prüfung.",
             "Placeholder text for the mockup — the final wording comes from legal review.",
           ),
         )}

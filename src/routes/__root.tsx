@@ -11,26 +11,33 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LanguageProvider } from "@/i18n";
+import { LanguageProvider, useT, e } from "@/i18n";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CookieNotice } from "@/components/site/CookieNotice";
 
 function NotFoundComponent() {
+  const t = useT();
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-6">
       <div className="max-w-md text-center">
         <p className="label-caps text-primary/70">404</p>
-        <h1 className="mt-6 font-display text-5xl text-primary">Seite nicht gefunden</h1>
+        <h1 className="mt-6 font-display text-5xl text-primary">
+          {t(e("Seite nicht gefunden", "Page not found"))}
+        </h1>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          Diese Seite existiert nicht oder wurde verschoben. / This page doesn&apos;t exist or has
-          been moved.
+          {t(
+            e(
+              "Diese Seite existiert nicht oder wurde verschoben.",
+              "This page doesn&apos;t exist or has been moved.",
+            ),
+          )}
         </p>
         <Link
           to="/"
           className="label-caps mt-8 inline-flex min-h-11 items-center border border-primary/40 px-6 text-[0.65rem] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
-          Zur Startseite / Go home
+          {t(e("Zur Startseite", "Go home"))}
         </Link>
       </div>
     </div>
@@ -40,6 +47,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const t = useT();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -47,9 +55,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-6">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-4xl text-primary">Diese Seite konnte nicht laden</h1>
+        <h1 className="font-display text-4xl text-primary">
+          {t(e("Diese Seite konnte nicht geladen werden", "This page could not be loaded"))}
+        </h1>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          Bitte versuche es erneut. / Please try again.
+          {t(e("Bitte versuche es erneut.", "Please try again."))}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
@@ -59,13 +69,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="label-caps min-h-11 bg-primary px-6 text-[0.65rem] text-primary-foreground"
           >
-            Erneut versuchen
+            {t(e("Erneut versuchen", "Try again"))}
           </button>
           <a
             href="/"
             className="label-caps inline-flex min-h-11 items-center border border-primary/40 px-6 text-[0.65rem] text-primary"
           >
-            Startseite
+            {t(e("Startseite", "Home"))}
           </a>
         </div>
       </div>
@@ -78,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hanna Roth — Words from the Heart" },
+      { title: "Hanna Roth — Worte aus dem Herzen" },
       {
         name: "description",
         content:
